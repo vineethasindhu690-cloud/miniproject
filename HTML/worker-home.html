@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Worker Home | Beedi Works</title>
+	<link rel="stylesheet" href="../CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/worker-home.css">
+</head>
+<body data-worker-page="home">
+	<header class="app-header">
+		<a class="app-brand" href="worker-home.html">
+			<span class="brand-mark" aria-hidden="true">BW</span>
+			<span>BEEDI WORKS</span>
+		</a>
+		<div class="account-actions">
+			<span class="account-role" data-i18n="common.workerWorkspace">Worker workspace</span>
+			<div class="worker-menu">
+				<button class="worker-menu-toggle" id="worker-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="worker-menu-panel" data-i18n-aria-label="menu.open" aria-label="Open worker menu">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="5" r="1.5"></circle>
+						<circle cx="12" cy="12" r="1.5"></circle>
+						<circle cx="12" cy="19" r="1.5"></circle>
+					</svg>
+				</button>
+				<div class="worker-menu-panel" id="worker-menu-panel" role="menu" hidden>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="profile" data-i18n="menu.profile">My Profile</button>
+					<button class="worker-menu-item" id="language-menu-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="worker-language-options" data-menu-action="language" data-i18n="menu.language">Language</button>
+					<div class="worker-language-options" id="worker-language-options" role="group" data-i18n-aria-label="language.choose" aria-label="Choose language" hidden>
+						<button class="worker-language-option" type="button" data-language-choice="en" aria-pressed="true">English</button>
+						<button class="worker-language-option" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button>
+					</div>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="help" data-i18n="menu.help">Help &amp; Support</button>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="logout" data-i18n="menu.logout">Logout</button>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="page-content worker-home">
+		<section class="welcome-row" aria-labelledby="welcome-title">
+			<div>
+				<p class="eyebrow" data-i18n="common.workerWorkspace">WORKER WORKSPACE</p>
+				<h1 id="welcome-title"><span data-i18n="home.welcome">Welcome,</span> <span id="worker-name">Worker</span>.</h1>
+				<p class="muted" data-i18n="home.chooseSection">Choose a section to get started.</p>
+			</div>
+			<p class="account-id"><span data-i18n="profile.workerIdLabel">Worker ID</span> <strong id="worker-id"></strong></p>
+		</section>
+
+		<nav class="worker-home-grid" data-i18n-aria-label="home.navigationLabel" aria-label="Worker dashboard sections">
+			<a class="home-card" href="worker-dasboard.html#profile">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="12" cy="8" r="3.5"></circle>
+						<path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="menu.profile">My Profile</span>
+				<span class="home-card-description" data-i18n="home.profileDescription">View your details</span>
+			</a>
+
+			<a class="home-card" href="worker-dasboard.html#work-management">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<rect x="3" y="7" width="18" height="13" rx="1"></rect>
+						<path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="home.workManagement">Work Management</span>
+				<span class="home-card-description" data-i18n="home.workDescription">Submit and review batches</span>
+			</a>
+
+			<a class="home-card" href="worker-dasboard.html#wage-calculation">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<rect x="5" y="2.5" width="14" height="19" rx="1"></rect>
+						<path d="M8 6h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="home.wageCalculation">Wage Calculation</span>
+				<span class="home-card-description" data-i18n="home.wageDescription">View wage details</span>
+			</a>
+
+			<a class="home-card" href="worker-dasboard.html#payment-history-section">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M4 5h16v14H4zM8 9h8M8 13h3"></path>
+						<path d="M15.5 16.5c1.1 0 2-.7 2-1.6s-.9-1.5-2-1.5-2-.7-2-1.6.9-1.6 2-1.6 2 .7 2 1.6M15.5 9v1.2M15.5 16.5v1"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="home.paymentHistory">Payment History</span>
+				<span class="home-card-description" data-i18n="home.paymentDescription">View payments and earnings</span>
+			</a>
+
+			<a class="home-card" href="worker-dasboard.html#worker-notifications">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="home.notifications">Notifications</span>
+				<span class="home-card-description" data-i18n="home.notificationsDescription">Check updates and notices</span>
+			</a>
+
+			<a class="home-card" href="worker-dasboard.html#contact-manager">
+				<span class="home-card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M4 5h16v12H9l-5 4z"></path>
+						<path d="M8 9h8M8 13h5"></path>
+					</svg>
+				</span>
+				<span class="home-card-title" data-i18n="menu.helpContact">Contact Manager</span>
+				<span class="home-card-description" data-i18n="home.contactDescription">Message your manager</span>
+			</a>
+		</nav>
+	</main>
+
+	<dialog class="worker-dialog" id="worker-profile-dialog" aria-labelledby="worker-profile-title">
+		<div class="worker-dialog-content">
+			<div class="worker-dialog-heading">
+				<h2 id="worker-profile-title" data-i18n="profile.title">My Profile</h2>
+				<button class="worker-dialog-close" type="button" data-dialog-close data-i18n-aria-label="dialog.close" aria-label="Close">×</button>
+			</div>
+			<dl class="worker-profile-details">
+				<div>
+					<dt data-i18n="profile.nameLabel">Name</dt>
+					<dd id="menu-worker-name"></dd>
+				</div>
+				<div>
+					<dt data-i18n="profile.workerIdLabel">Worker ID</dt>
+					<dd id="menu-worker-id"></dd>
+				</div>
+				<div>
+					<dt data-i18n="profile.managerIdLabel">Assigned manager ID</dt>
+					<dd id="menu-manager-id"></dd>
+				</div>
+			</dl>
+		</div>
+	</dialog>
+
+	<dialog class="worker-dialog" id="worker-help-dialog" aria-labelledby="worker-help-title">
+		<div class="worker-dialog-content">
+			<div class="worker-dialog-heading">
+				<h2 id="worker-help-title" data-i18n="help.title">Help &amp; Support</h2>
+				<button class="worker-dialog-close" type="button" data-dialog-close data-i18n-aria-label="dialog.close" aria-label="Close">×</button>
+			</div>
+			<p data-i18n="help.intro">Use the dashboard cards to find the section you need.</p>
+			<ul class="worker-help-list">
+				<li data-i18n="help.work">Use Work Management to submit batches and review production.</li>
+				<li data-i18n="help.payments">Use Payment History to review recorded payments and earnings.</li>
+				<li data-i18n="help.messages">Use Contact Manager to message your assigned manager.</li>
+			</ul>
+			<a class="button button-primary worker-help-link" href="worker-dasboard.html#contact-manager" data-i18n="menu.helpContact">Contact Manager</a>
+		</div>
+	</dialog>
+
+	<script src="../JavaScript/database.js" defer></script>
+	<script src="../JavaScript/worker-ui.js" defer></script>
+	<script src="../JavaScript/worker-home.js" defer></script>
+</body>
+</html>

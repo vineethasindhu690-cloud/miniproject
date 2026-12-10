@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Sign in | Beedi Works</title>
+	<link rel="stylesheet" href="../CSS/login.css">
+</head>
+<body>
+	<main class="login-layout">
+		<aside class="brand-panel" aria-label="Beedi Works">
+			<a class="brand" href="login.html" aria-label="Beedi Works home">
+				<span class="brand-mark" aria-hidden="true">BW</span>
+				<span>BEEDI WORKS</span>
+			</a>
+
+			<div class="brand-message">
+				<p class="eyebrow" data-i18n="portal">FIELD OPERATIONS PORTAL</p>
+				<h1><span class="hero-line-one" data-i18n="heroLineOne">Good work</span><br><span class="hero-highlight" data-i18n="heroLineTwo">starts together.</span></h1>
+				<p class="brand-copy" data-i18n="brandCopy">One place for the people who make every day run smoothly.</p>
+			</div>
+
+			<div class="panel-note">
+				<span class="note-rule" aria-hidden="true"></span>
+				<p><span data-i18n="panelNoteFirst">For our workers</span><br><span data-i18n="panelNoteSecond">and the people who support them.</span></p>
+			</div>
+			<span class="panel-index" aria-hidden="true">01 / 02</span>
+		</aside>
+
+		<section class="form-panel" aria-labelledby="login-title">
+			<div class="form-wrap">
+				<div class="language-switch" role="group" aria-label="Choose language">
+					<button class="language-button is-active" type="button" data-language="en" aria-pressed="true">English</button>
+					<button class="language-button" type="button" data-language="kn" aria-pressed="false">ಕನ್ನಡ</button>
+				</div>
+				<p class="eyebrow form-eyebrow" data-i18n="workspace">YOUR WORKSPACE</p>
+				<h2 id="login-title" data-i18n="welcome">Welcome back</h2>
+				<p class="intro" data-i18n="intro">Choose your account type to sign in.</p>
+
+				<form id="login-form">
+					<fieldset class="role-select">
+						<legend data-i18n="roleLegend">I am signing in as</legend>
+						<div class="role-options">
+							<label class="role-option">
+								<input type="radio" name="role" value="worker" checked>
+								<span class="role-content">
+									<span class="role-name" data-i18n="workerRole">Beedi worker</span>
+									<span class="role-detail" data-i18n="workerDetail">Work &amp; earnings</span>
+								</span>
+								<span class="role-check" aria-hidden="true"></span>
+							</label>
+							<label class="role-option">
+								<input type="radio" name="role" value="manager">
+								<span class="role-content">
+									<span class="role-name" data-i18n="managerRole">Manager</span>
+									<span class="role-detail" data-i18n="managerDetail">Team &amp; operations</span>
+								</span>
+								<span class="role-check" aria-hidden="true"></span>
+							</label>
+							<label class="role-option">
+								<input type="radio" name="role" value="administrator">
+								<span class="role-content">
+									<span class="role-name" data-i18n="administratorRole">Administrator</span>
+									<span class="role-detail" data-i18n="administratorDetail">Accounts &amp; access</span>
+								</span>
+								<span class="role-check" aria-hidden="true"></span>
+							</label>
+						</div>
+					</fieldset>
+
+					<div class="field-group">
+						<label for="user-id" id="user-id-label" data-i18n="workerId">Worker ID</label>
+						<input id="user-id" name="userId" type="text" placeholder="Enter your worker ID" autocomplete="username" required>
+					</div>
+
+					<div class="field-group">
+						<div class="field-heading">
+							<label for="password" data-i18n="password">Password</label>
+						</div>
+						<div class="password-wrap">
+							<input id="password" name="password" type="password" placeholder="Enter your password" data-i18n-placeholder="passwordPlaceholder" autocomplete="current-password" required>
+							<button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+						</div>
+					</div>
+
+					<div class="form-options">
+						<label class="remember-option">
+							<input type="checkbox" name="remember">
+							<span data-i18n="remember">Remember me</span>
+						</label>
+					</div>
+
+					<button class="submit-button" type="submit">
+						<span data-i18n="signIn">Sign in</span>
+						<span aria-hidden="true">&#8594;</span>
+					</button>
+				</form>
+
+				<p class="help-text"><span data-i18n="help">Having trouble signing in?</span> <span data-i18n="helpContact">Contact your manager.</span></p>
+			</div>
+			<footer class="form-footer">
+				<span>BEEDI WORKS</span>
+				<span data-i18n="footerStatement">MADE FOR THE PEOPLE BEHIND THE WORK</span>
+			</footer>
+		</section>
+	</main>
+	<script src="../JavaScript/database.js" defer></script>
+	<script src="../JavaScript/login.js" defer></script>
+</body>
+</html>
