@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Worker Home | Beedi Works</title>
+	<script>
+		const legacyPages = {
+			"profile": "worker-profile.html",
+			"work-management": "work-management.html",
+			"wage-calculation": "wage-calculation.html",
+			"payment-history-section": "payment-history.html",
+			"worker-notifications": "notifications.html",
+			"contact-manager": "contact-manager.html"
+		};
+		window.location.replace(legacyPages[window.location.hash.slice(1)] || "worker-home.html");
+	</script>
+</head>
+<body>
+	<p>Opening your worker page…</p>
+</body>
+</html>

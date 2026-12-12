@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Manager Profile | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/manager.css">
+</head>
+<body data-manager-page="profile">
+	<header class="app-header">
+		<a class="app-brand" href="manager-dashboard.html"><span class="brand-mark" aria-hidden="true">BW</span><span>BEEDI WORKS</span></a>
+		<div class="account-actions"><span class="account-role" data-i18n="managerWorkspace">Manager workspace</span>
+			<div class="worker-menu"><button class="worker-menu-toggle" id="manager-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="manager-menu-panel" data-i18n-aria-label="menuOpen" aria-label="Open manager menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg></button>
+				<div class="worker-menu-panel manager-menu-panel" id="manager-menu-panel" role="menu" hidden>
+					<a class="worker-menu-item" role="menuitem" href="manager-profile.html" data-i18n="profile">Manager Profile</a><a class="worker-menu-item" role="menuitem" href="worker-management.html" data-i18n="workers">Worker Management</a><a class="worker-menu-item" role="menuitem" href="production-monitoring.html" data-i18n="production">Production Monitoring</a><a class="worker-menu-item" role="menuitem" href="wage-payments.html" data-i18n="wagePayments">Wage &amp; Payments</a><a class="worker-menu-item" role="menuitem" href="reports.html" data-i18n="reports">Reports</a><a class="worker-menu-item" role="menuitem" href="messages-notifications.html" data-i18n="messages">Messages &amp; Notifications</a>
+					<button class="worker-menu-item" id="manager-language-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="manager-language-options" data-menu-action="language" data-i18n="language">Language</button><div class="worker-language-options" id="manager-language-options" role="group" data-i18n-aria-label="chooseLanguage" aria-label="Choose language" hidden><button class="worker-language-option" type="button" data-language-choice="en" aria-pressed="true">English</button><button class="worker-language-option" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button></div><button class="worker-menu-item" type="button" role="menuitem" data-menu-action="logout" data-i18n="logout">Log out</button>
+				</div>
+			</div>
+		</div>
+	</header>
+	<main class="page-content manager-page">
+		<a class="button button-outline manager-back-link" href="manager-dashboard.html" data-i18n="backHome">Back to Manager Home</a>
+		<section class="content-card" aria-labelledby="manager-profile-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="managerWorkspace">MANAGER WORKSPACE</p><h1 id="manager-profile-title" data-i18n="profile">Manager Profile</h1></div></div>
+			<dl class="manager-profile-details">
+				<div><dt data-i18n="managerName">Name</dt><dd id="manager-profile-name"></dd></div>
+				<div><dt data-i18n="managerId">Manager ID</dt><dd id="manager-profile-id"></dd></div>
+				<div><dt data-i18n="accountStatus">Account status</dt><dd id="manager-profile-status"></dd></div>
+				<div><dt data-i18n="managedWorkers">Managed workers</dt><dd id="manager-profile-worker-count"></dd></div>
+			</dl>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/manager.js" defer></script>
+</body>
+</html>

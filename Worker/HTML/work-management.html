@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Work Management | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+</head>
+<body data-worker-page="work-management">
+	<header class="app-header">
+		<a class="app-brand" href="worker-home.html"><span class="brand-mark" aria-hidden="true">BW</span><span>BEEDI WORKS</span></a>
+		<div class="account-actions">
+			<span class="account-role" data-i18n="common.workerWorkspace">Worker workspace</span>
+			<div class="worker-menu">
+				<button class="worker-menu-toggle" id="worker-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="worker-menu-panel" data-i18n-aria-label="menu.open" aria-label="Open worker menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg></button>
+				<div class="worker-menu-panel" id="worker-menu-panel" role="menu" hidden>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="profile" data-i18n="menu.profile">My Profile</button>
+					<button class="worker-menu-item" id="language-menu-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="worker-language-options" data-menu-action="language" data-i18n="menu.language">Language</button>
+					<div class="worker-language-options" id="worker-language-options" role="group" data-i18n-aria-label="language.choose" aria-label="Choose language" hidden><button class="worker-language-option" type="button" data-language-choice="en" aria-pressed="true">English</button><button class="worker-language-option" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button></div>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="help" data-i18n="menu.help">Help &amp; Support</button>
+					<button class="worker-menu-item" type="button" role="menuitem" data-menu-action="logout" data-i18n="menu.logout">Logout</button>
+				</div>
+			</div>
+		</div>
+	</header>
+	<main class="page-content">
+		<a class="button button-outline" href="worker-home.html" data-i18n="common.backHome">Back to Home</a>
+		<section class="welcome-row"><div><p class="eyebrow" data-i18n="common.workerWorkspace">WORKER WORKSPACE</p><h1><span data-i18n="dashboard.greeting">Good work,</span> <span id="worker-name">Worker</span>.</h1><p class="muted" data-i18n="dashboard.intro">Your production and batch history.</p></div><p class="account-id"><span data-i18n="profile.workerIdLabel">Worker ID</span> <strong id="worker-id"></strong></p></section>
+		<section class="summary-grid" data-i18n-aria-label="production.summary" aria-label="Production summary">
+			<article class="summary-card"><p class="summary-label" data-i18n="production.batchCount">Batches recorded</p><p class="summary-value" id="batch-count">0</p></article>
+			<article class="summary-card"><p class="summary-label" data-i18n="production.totalQuantity">Total quantity</p><p class="summary-value" id="total-quantity">0</p></article>
+		</section>
+		<section class="content-card" aria-labelledby="submission-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="production.newRecord">NEW RECORD</p><h2 id="submission-title" data-i18n="production.submitTitle">Submit a completed batch</h2></div></div>
+			<form id="production-form" class="production-form">
+				<div class="form-field"><label for="batch-number" data-i18n="production.batchNumber">Batch number</label><input id="batch-number" name="batchNumber" type="text" maxlength="40" required></div>
+				<div class="form-field"><label for="quantity" data-i18n="production.quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" step="1" required></div>
+				<div class="form-field"><label for="production-date" data-i18n="production.date">Production date</label><input id="production-date" name="productionDate" type="date" required></div>
+				<div class="form-field"><label for="production-time" data-i18n="production.time">Production time</label><input id="production-time" name="productionTime" type="time" required></div>
+				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="production.save">Save production</button><p class="form-message" id="form-message" role="status" aria-live="polite"></p></div>
+			</form>
+		</section>
+		<section class="content-card" aria-labelledby="history-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="production.records">YOUR RECORDS</p><h2 id="history-title" data-i18n="production.history">Production history</h2></div></div>
+			<div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="production.batchNumber">Batch number</th><th scope="col" data-i18n="production.quantity">Quantity</th><th scope="col" data-i18n="common.date">Date</th><th scope="col" data-i18n="common.time">Time</th></tr></thead><tbody id="production-history"></tbody></table><p class="empty-state" id="empty-history" data-i18n="production.empty" hidden>No production batches yet. Submit your first completed batch above.</p></div>
+		</section>
+	</main>
+	<dialog class="worker-dialog" id="worker-profile-dialog" aria-labelledby="worker-profile-title"><div class="worker-dialog-content"><div class="worker-dialog-heading"><h2 id="worker-profile-title" data-i18n="profile.title">My Profile</h2><button class="worker-dialog-close" type="button" data-dialog-close data-i18n-aria-label="dialog.close" aria-label="Close">×</button></div><dl class="worker-profile-details"><div><dt data-i18n="profile.nameLabel">Name</dt><dd id="menu-worker-name"></dd></div><div><dt data-i18n="profile.workerIdLabel">Worker ID</dt><dd id="menu-worker-id"></dd></div><div><dt data-i18n="profile.managerIdLabel">Assigned manager ID</dt><dd id="menu-manager-id"></dd></div></dl></div></dialog>
+	<dialog class="worker-dialog" id="worker-help-dialog" aria-labelledby="worker-help-title"><div class="worker-dialog-content"><div class="worker-dialog-heading"><h2 id="worker-help-title" data-i18n="help.title">Help &amp; Support</h2><button class="worker-dialog-close" type="button" data-dialog-close data-i18n-aria-label="dialog.close" aria-label="Close">×</button></div><p data-i18n="help.intro">Use the dashboard cards to find the section you need.</p><ul class="worker-help-list"><li data-i18n="help.work">Use Work Management to submit batches and review production.</li><li data-i18n="help.payments">Use Payment History to review recorded payments and earnings.</li><li data-i18n="help.messages">Use Contact Manager to message your assigned manager.</li></ul><a class="button button-primary worker-help-link" href="contact-manager.html" data-i18n="menu.helpContact">Contact Manager</a></div></dialog>
+	<script src="../../Shared/JavaScript/database.js" defer></script><script src="../JavaScript/worker-ui.js" defer></script><script src="../JavaScript/worker-home.js" defer></script><script src="../JavaScript/worker.js" defer></script>
+</body>
+</html>

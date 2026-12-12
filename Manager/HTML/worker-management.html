@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Worker Management | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/manager.css">
+</head>
+<body data-manager-page="workers">
+	<header class="app-header">
+		<a class="app-brand" href="manager-dashboard.html"><span class="brand-mark" aria-hidden="true">BW</span><span>BEEDI WORKS</span></a>
+		<div class="account-actions"><span class="account-role" data-i18n="managerWorkspace">Manager workspace</span><div class="worker-menu">
+			<button class="worker-menu-toggle" id="manager-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="manager-menu-panel" data-i18n-aria-label="menuOpen" aria-label="Open manager menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg></button>
+			<div class="worker-menu-panel manager-menu-panel" id="manager-menu-panel" role="menu" hidden>
+				<a class="worker-menu-item" role="menuitem" href="manager-profile.html" data-i18n="profile">Manager Profile</a><a class="worker-menu-item" role="menuitem" href="worker-management.html" data-i18n="workers">Worker Management</a><a class="worker-menu-item" role="menuitem" href="production-monitoring.html" data-i18n="production">Production Monitoring</a><a class="worker-menu-item" role="menuitem" href="wage-payments.html" data-i18n="wagePayments">Wage &amp; Payments</a><a class="worker-menu-item" role="menuitem" href="reports.html" data-i18n="reports">Reports</a><a class="worker-menu-item" role="menuitem" href="messages-notifications.html" data-i18n="messages">Messages &amp; Notifications</a>
+				<button class="worker-menu-item" id="manager-language-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="manager-language-options" data-menu-action="language" data-i18n="language">Language</button><div class="worker-language-options" id="manager-language-options" role="group" data-i18n-aria-label="chooseLanguage" aria-label="Choose language" hidden><button class="worker-language-option" type="button" data-language-choice="en" aria-pressed="true">English</button><button class="worker-language-option" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button></div><button class="worker-menu-item" type="button" role="menuitem" data-menu-action="logout" data-i18n="logout">Log out</button>
+			</div>
+		</div></div>
+	</header>
+	<main class="page-content manager-page">
+		<a class="button button-outline manager-back-link" href="manager-dashboard.html" data-i18n="backHome">Back to Manager Home</a>
+		<section class="content-card" aria-labelledby="worker-management-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="managerWorkspace">MANAGER WORKSPACE</p><h1 id="worker-management-title" data-i18n="workers">Worker Management</h1></div></div>
+			<p class="muted" data-i18n="workerManagementIntro">Register workers assigned to your account, update their basic details, or issue a temporary password.</p>
+			<form id="worker-register-form" class="manager-form-grid">
+				<div class="form-field"><label for="new-worker-name" data-i18n="workerName">Worker name</label><input id="new-worker-name" name="name" maxlength="120" required></div>
+				<div class="form-field"><label for="new-worker-phone" data-i18n="phone">Phone number</label><input id="new-worker-phone" name="phone" type="tel" maxlength="40"></div>
+				<div class="form-field manager-address-field"><label for="new-worker-address" data-i18n="address">Address</label><input id="new-worker-address" name="address" maxlength="500"></div>
+				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="registerWorker">Register worker</button><p class="form-message" id="worker-register-feedback" role="status" aria-live="polite"></p></div>
+			</form>
+			<section class="manager-credentials" id="worker-credentials" aria-live="polite" hidden>
+				<h2 data-i18n="temporaryCredentials">Temporary credentials — show to the worker once</h2>
+				<p><span data-i18n="workerId">Worker ID</span>: <strong id="credential-worker-id"></strong></p>
+				<p><span data-i18n="temporaryPassword">Temporary password</span>: <strong id="credential-worker-password"></strong></p>
+				<p class="sample-data-note" data-i18n="temporaryPasswordNote">The password is not shown again. The worker must change it at first login.</p>
+				<button class="button button-outline" id="dismiss-worker-credentials" type="button" data-i18n="dismissCredentials">Dismiss credentials</button>
+			</section>
+			<form id="worker-edit-form" class="manager-form-grid manager-edit-form" hidden>
+				<div class="section-heading manager-edit-heading"><div><h2 data-i18n="editWorker">Edit worker details</h2><p class="muted"><span data-i18n="workerId">Worker ID</span>: <strong id="edit-worker-id"></strong></p></div><button class="button button-outline" id="cancel-worker-edit" type="button" data-i18n="cancel">Cancel</button></div>
+				<input id="edit-worker-id-value" type="hidden">
+				<div class="form-field"><label for="edit-worker-name" data-i18n="workerName">Worker name</label><input id="edit-worker-name" name="name" maxlength="120" required></div>
+				<div class="form-field"><label for="edit-worker-phone" data-i18n="phone">Phone number</label><input id="edit-worker-phone" name="phone" type="tel" maxlength="40"></div>
+				<div class="form-field manager-address-field"><label for="edit-worker-address" data-i18n="address">Address</label><input id="edit-worker-address" name="address" maxlength="500"></div>
+				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="saveChanges">Save changes</button><p class="form-message" id="worker-edit-feedback" role="status" aria-live="polite"></p></div>
+			</form>
+		</section>
+		<section class="content-card" aria-labelledby="worker-list-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="yourWorkers">YOUR WORKERS</p><h2 id="worker-list-title" data-i18n="workers">Worker Management</h2></div></div>
+			<div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="workerId">Worker ID</th><th scope="col" data-i18n="workerName">Name</th><th scope="col" data-i18n="phone">Phone</th><th scope="col" data-i18n="address">Address</th><th scope="col" data-i18n="accountStatus">Status</th><th scope="col" data-i18n="actions">Actions</th></tr></thead><tbody id="managed-worker-rows"></tbody></table><p class="empty-state" id="managed-worker-empty" data-i18n="noWorkers" hidden>No workers are assigned to your account yet.</p></div>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/manager.js" defer></script>
+</body>
+</html>

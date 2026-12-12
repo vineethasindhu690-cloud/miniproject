@@ -5,7 +5,14 @@
     en: {
       "page.homeTitle": "Worker Home | Beedi Works",
       "page.dashboardTitle": "Worker dashboard | Beedi Works",
+      "page.profileTitle": "My Profile | Beedi Works",
+      "page.workTitle": "Work Management | Beedi Works",
+      "page.wagesTitle": "Wage Calculation | Beedi Works",
+      "page.paymentsTitle": "Payment History | Beedi Works",
+      "page.notificationsTitle": "Notifications | Beedi Works",
+      "page.contactTitle": "Contact Manager | Beedi Works",
       "common.workerWorkspace": "WORKER WORKSPACE",
+      "common.backHome": "Back to Home",
       "common.date": "Date",
       "common.time": "Time",
       "menu.open": "Open worker menu",
@@ -111,7 +118,14 @@
     kn: {
       "page.homeTitle": "ಕಾರ್ಮಿಕರ ಮುಖಪುಟ | ಬೀಡಿ ವರ್ಕ್ಸ್",
       "page.dashboardTitle": "ಕಾರ್ಮಿಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.profileTitle": "ನನ್ನ ವಿವರ | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.workTitle": "ಕೆಲಸದ ನಿರ್ವಹಣೆ | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.wagesTitle": "ವೇತನ ಲೆಕ್ಕಾಚಾರ | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.paymentsTitle": "ಪಾವತಿ ಇತಿಹಾಸ | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.notificationsTitle": "ಅಧಿಸೂಚನೆಗಳು | ಬೀಡಿ ವರ್ಕ್ಸ್",
+      "page.contactTitle": "ವ್ಯವಸ್ಥಾಪಕರನ್ನು ಸಂಪರ್ಕಿಸಿ | ಬೀಡಿ ವರ್ಕ್ಸ್",
       "common.workerWorkspace": "ಕಾರ್ಮಿಕರ ಕಾರ್ಯಸ್ಥಳ",
+      "common.backHome": "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
       "common.date": "ದಿನಾಂಕ",
       "common.time": "ಸಮಯ",
       "menu.open": "ಕಾರ್ಮಿಕರ ಮೆನು ತೆರೆಯಿರಿ",
@@ -244,7 +258,8 @@
   function applyTranslations() {
     const pageName = document.body.dataset.workerPage;
     document.documentElement.lang = currentLanguage;
-    document.title = translate(pageName === "home" ? "page.homeTitle" : "page.dashboardTitle");
+    const pageTitleKey = `page.${pageName === "work-management" ? "work" : pageName === "wage-calculation" ? "wages" : pageName === "payment-history" ? "payments" : pageName}Title`;
+    document.title = translate(pageTitleKey);
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       element.textContent = translate(element.dataset.i18n);
@@ -293,9 +308,7 @@
     document.querySelector("#menu-worker-id").textContent = worker.id;
     document.querySelector("#menu-manager-id").textContent = worker.managerId || translate("profile.notAssigned");
     const helpContactLink = helpDialog.querySelector(".worker-help-link");
-    helpContactLink.href = document.body.dataset.workerPage === "home"
-      ? "worker-dasboard.html#contact-manager"
-      : "#contact-manager";
+    helpContactLink.href = "contact-manager.html";
 
     applyTranslations();
 
@@ -331,7 +344,7 @@
         helpDialog.showModal();
       } else if (action.dataset.menuAction === "logout") {
         window.BeediDemo.logout();
-        window.location.replace("login.html");
+        window.location.replace("../../login.html");
       }
     });
 

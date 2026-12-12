@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Messages &amp; Notifications | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/manager.css">
+</head>
+<body data-manager-page="messages">
+	<header class="app-header">
+		<a class="app-brand" href="manager-dashboard.html"><span class="brand-mark" aria-hidden="true">BW</span><span>BEEDI WORKS</span></a>
+		<div class="account-actions"><span class="account-role" data-i18n="managerWorkspace">Manager workspace</span><div class="worker-menu">
+			<button class="worker-menu-toggle" id="manager-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="manager-menu-panel" data-i18n-aria-label="menuOpen" aria-label="Open manager menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg></button>
+			<div class="worker-menu-panel manager-menu-panel" id="manager-menu-panel" role="menu" hidden><a class="worker-menu-item" role="menuitem" href="manager-profile.html" data-i18n="profile">Manager Profile</a><a class="worker-menu-item" role="menuitem" href="worker-management.html" data-i18n="workers">Worker Management</a><a class="worker-menu-item" role="menuitem" href="production-monitoring.html" data-i18n="production">Production Monitoring</a><a class="worker-menu-item" role="menuitem" href="wage-payments.html" data-i18n="wagePayments">Wage &amp; Payments</a><a class="worker-menu-item" role="menuitem" href="reports.html" data-i18n="reports">Reports</a><a class="worker-menu-item" role="menuitem" href="messages-notifications.html" data-i18n="messages">Messages &amp; Notifications</a><button class="worker-menu-item" id="manager-language-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="manager-language-options" data-menu-action="language" data-i18n="language">Language</button><div class="worker-language-options" id="manager-language-options" role="group" data-i18n-aria-label="chooseLanguage" aria-label="Choose language" hidden><button class="worker-language-option" type="button" data-language-choice="en" aria-pressed="true">English</button><button class="worker-language-option" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button></div><button class="worker-menu-item" type="button" role="menuitem" data-menu-action="logout" data-i18n="logout">Log out</button></div>
+		</div></div>
+	</header>
+	<main class="page-content manager-page">
+		<a class="button button-outline manager-back-link" href="manager-dashboard.html" data-i18n="backHome">Back to Manager Home</a>
+		<section class="content-card" aria-labelledby="notifications-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="updates">UPDATES</p><h1 id="notifications-title" data-i18n="productionNotifications">Production notifications</h1></div></div>
+			<ol class="manager-notification-list" id="manager-notification-list"></ol>
+			<p class="empty-state" id="manager-notifications-empty" data-i18n="noNotifications" hidden>No production notifications are available.</p>
+		</section>
+		<section class="content-card" aria-labelledby="manager-messages-title">
+			<div class="section-heading"><div><p class="eyebrow" data-i18n="messages">MESSAGES</p><h2 id="manager-messages-title" data-i18n="workerConversation">Worker conversation</h2></div></div>
+			<div class="form-field manager-worker-picker"><label for="conversation-worker" data-i18n="filterWorker">Worker</label><select id="conversation-worker" name="workerId" required><option value="" data-i18n="selectWorker">Select a worker</option></select></div>
+			<ol class="message-list" id="manager-message-list" data-i18n-aria-label="workerConversation" aria-label="Worker conversation"></ol>
+			<p class="empty-state" id="manager-message-empty" data-i18n="noMessages" hidden>Select a worker to view the conversation.</p>
+			<form id="manager-message-form" class="message-form" hidden>
+				<div class="message-field"><label for="manager-reply" data-i18n="yourReply">Your reply</label><textarea id="manager-reply" name="message" rows="4" maxlength="1000" required data-i18n-placeholder="replyPlaceholder" placeholder="Write a reply to this worker..."></textarea></div>
+				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="sendReply">Send reply</button><p class="form-message" id="manager-message-feedback" role="status" aria-live="polite"></p></div>
+			</form>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/manager.js" defer></script>
+</body>
+</html>

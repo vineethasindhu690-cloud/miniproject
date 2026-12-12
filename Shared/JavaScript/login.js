@@ -155,5 +155,11 @@ loginForm.addEventListener("submit", (event) => {
     return;
   }
 
-  window.location.href = selectedRole === "manager" ? "manager-dashboard.html" : "worker-home.html";
+  if (selectedRole === "manager") {
+    window.location.href = "Manager/HTML/manager-dashboard.html";
+  } else if (selectedRole === "worker" && user.mustChangePassword) {
+    window.location.href = "Worker/HTML/worker-password-change.html";
+  } else {
+    window.location.href = "Worker/HTML/worker-home.html";
+  }
 });

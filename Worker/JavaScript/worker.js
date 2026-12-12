@@ -107,32 +107,37 @@ function renderMessages(messages) {
 
 function renderDashboard() {
   const worker = window.BeediDemo.getWorkerProfile();
-  const records = window.BeediDemo.getMyProductionRecords();
-  const payments = window.BeediDemo.getMyPayments();
-  const messages = window.BeediDemo.getMyMessages();
-  document.querySelector("#worker-name").textContent = worker.name;
-  document.querySelector("#worker-id").textContent = worker.id;
-  document.querySelector("#contact-manager-info").textContent = window.WorkerUI.translate(
-    "contact.withManager",
-    { managerId: worker.managerId }
-  );
-  document.querySelector("#batch-count").textContent = window.WorkerUI.formatNumber(records.length);
-  document.querySelector("#total-quantity").textContent = window.WorkerUI.formatNumber(
-    records.reduce((total, record) => total + record.quantity, 0)
-  );
+  const workerName = document.querySelector("#worker-name");
+  const workerId = document.querySelector("#worker-id");
+  if (workerName) workerName.textContent = worker.name;
+  if (workerId) workerId.textContent = worker.id;
 
-  renderPayments(payments);
-  renderMessages(messages);
-  historyBody.replaceChildren();
-  emptyHistory.hidden = records.length > 0;
-  records.forEach((record) => {
-    const row = document.createElement("tr");
-    addCell(row, record.batchNumber);
-    addCell(row, window.WorkerUI.formatNumber(record.quantity));
-    addCell(row, formatDate(record.productionDate));
-    addCell(row, record.productionTime);
-    historyBody.append(row);
-  });
+  if (historyBody) {
+    const records = window.BeediDemo.getMyProductionRecords();
+    document.querySelector("#batch-count").textContent = window.WorkerUI.formatNumber(records.length);
+    document.querySelector("#total-quantity").textContent = window.WorkerUI.formatNumber(
+      records.reduce((total, record) => total + record.quantity, 0)
+    );
+    historyBody.replaceChildren();
+    emptyHistory.hidden = records.length > 0;
+    records.forEach((record) => {
+      const row = document.createElement("tr");
+      addCell(row, record.batchNumber);
+      addCell(row, window.WorkerUI.formatNumber(record.quantity));
+      addCell(row, formatDate(record.productionDate));
+      addCell(row, record.productionTime);
+      historyBody.append(row);
+    });
+  }
+
+  if (paymentHistoryBody) renderPayments(window.BeediDemo.getMyPayments());
+  if (messageList) {
+    document.querySelector("#contact-manager-info").textContent = window.WorkerUI.translate(
+      "contact.withManager",
+      { managerId: worker.managerId }
+    );
+    renderMessages(window.BeediDemo.getMyMessages());
+  }
 }
 
 function setFeedback(element, key, error) {
@@ -156,29 +161,30 @@ function refreshFeedback(element) {
   }
 }
 
-const session = window.BeediDemo.getSession();
-if (!session || session.role !== "worker") {
-  window.location.replace("login.html");
+const workerSession = window.BeediDemo.getSession();
+if (!workerSession || workerSession.role !== "worker") {
+  window.location.replace("../../login.html");
 } else {
   try {
-    window.WorkerUI.init(window.BeediDemo.getWorkerProfile());
     renderDashboard();
-    setCurrentDateAndTime();
+    if (dateInput && timeInput) setCurrentDateAndTime();
     window.addEventListener("worker-language-change", () => {
       renderDashboard();
-      refreshFeedback(formMessage);
-      refreshFeedback(messageFormFeedback);
-      messageInput.setCustomValidity(
-        messageInput.value.trim() ? "" : window.WorkerUI.translate("error.emptyMessage")
-      );
+      if (formMessage) refreshFeedback(formMessage);
+      if (messageFormFeedback) refreshFeedback(messageFormFeedback);
+      if (messageInput) {
+        messageInput.setCustomValidity(
+          messageInput.value.trim() ? "" : window.WorkerUI.translate("error.emptyMessage")
+        );
+      }
     });
   } catch (error) {
     window.alert(window.WorkerUI.errorMessage(error));
     window.BeediDemo.logout();
-    window.location.replace("login.html");
+    window.location.replace("../../login.html");
   }
 
-  productionForm.addEventListener("submit", (event) => {
+  if (productionForm) productionForm.addEventListener("submit", (event) => {
     event.preventDefault();
     formMessage.textContent = "";
     delete formMessage.dataset.translationKey;
@@ -204,11 +210,11 @@ if (!session || session.role !== "worker") {
     }
   });
 
-  messageInput.addEventListener("input", () => {
+  if (messageInput) messageInput.addEventListener("input", () => {
     messageInput.setCustomValidity("");
   });
 
-  messageForm.addEventListener("submit", (event) => {
+  if (messageForm) messageForm.addEventListener("submit", (event) => {
     event.preventDefault();
     messageFormFeedback.textContent = "";
     delete messageFormFeedback.dataset.translationKey;

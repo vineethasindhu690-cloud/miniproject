@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#584D3D">
 	<title>Worker Home | Beedi Works</title>
-	<link rel="stylesheet" href="../CSS/worker.css">
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/worker-home.css">
 </head>
 <body data-worker-page="home">
@@ -39,17 +39,8 @@
 	</header>
 
 	<main class="page-content worker-home">
-		<section class="welcome-row" aria-labelledby="welcome-title">
-			<div>
-				<p class="eyebrow" data-i18n="common.workerWorkspace">WORKER WORKSPACE</p>
-				<h1 id="welcome-title"><span data-i18n="home.welcome">Welcome,</span> <span id="worker-name">Worker</span>.</h1>
-				<p class="muted" data-i18n="home.chooseSection">Choose a section to get started.</p>
-			</div>
-			<p class="account-id"><span data-i18n="profile.workerIdLabel">Worker ID</span> <strong id="worker-id"></strong></p>
-		</section>
-
 		<nav class="worker-home-grid" data-i18n-aria-label="home.navigationLabel" aria-label="Worker dashboard sections">
-			<a class="home-card" href="worker-dasboard.html#profile">
+			<a class="home-card" href="worker-profile.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<circle cx="12" cy="8" r="3.5"></circle>
@@ -60,7 +51,7 @@
 				<span class="home-card-description" data-i18n="home.profileDescription">View your details</span>
 			</a>
 
-			<a class="home-card" href="worker-dasboard.html#work-management">
+			<a class="home-card" href="work-management.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="3" y="7" width="18" height="13" rx="1"></rect>
@@ -71,7 +62,7 @@
 				<span class="home-card-description" data-i18n="home.workDescription">Submit and review batches</span>
 			</a>
 
-			<a class="home-card" href="worker-dasboard.html#wage-calculation">
+			<a class="home-card" href="wage-calculation.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="5" y="2.5" width="14" height="19" rx="1"></rect>
@@ -82,7 +73,7 @@
 				<span class="home-card-description" data-i18n="home.wageDescription">View wage details</span>
 			</a>
 
-			<a class="home-card" href="worker-dasboard.html#payment-history-section">
+			<a class="home-card" href="payment-history.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M4 5h16v14H4zM8 9h8M8 13h3"></path>
@@ -93,7 +84,7 @@
 				<span class="home-card-description" data-i18n="home.paymentDescription">View payments and earnings</span>
 			</a>
 
-			<a class="home-card" href="worker-dasboard.html#worker-notifications">
+			<a class="home-card" href="notifications.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
@@ -103,7 +94,7 @@
 				<span class="home-card-description" data-i18n="home.notificationsDescription">Check updates and notices</span>
 			</a>
 
-			<a class="home-card" href="worker-dasboard.html#contact-manager">
+			<a class="home-card" href="contact-manager.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M4 5h16v12H9l-5 4z"></path>
@@ -151,11 +142,11 @@
 				<li data-i18n="help.payments">Use Payment History to review recorded payments and earnings.</li>
 				<li data-i18n="help.messages">Use Contact Manager to message your assigned manager.</li>
 			</ul>
-			<a class="button button-primary worker-help-link" href="worker-dasboard.html#contact-manager" data-i18n="menu.helpContact">Contact Manager</a>
+			<a class="button button-primary worker-help-link" href="contact-manager.html" data-i18n="menu.helpContact">Contact Manager</a>
 		</div>
 	</dialog>
 
-	<script src="../JavaScript/database.js" defer></script>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
 	<script src="../JavaScript/worker-ui.js" defer></script>
 	<script src="../JavaScript/worker-home.js" defer></script>
 </body>
