@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Manager Management | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/administrator.css">
+</head>
+<body data-administrator-page="manager-management">
+	<header class="app-header">
+		<a class="app-brand" href="administrator-dashboard.html">
+			<span class="brand-mark" aria-hidden="true">BW</span>
+			<span>BEEDI WORKS</span>
+		</a>
+		<div class="account-actions">
+			<span class="account-role">Administrator workspace</span>
+			<button class="button button-outline" id="administrator-logout" type="button">Log out</button>
+		</div>
+	</header>
+	<main class="page-content administrator-page">
+		<a class="button button-outline" href="administrator-dashboard.html">Back to Administrator Dashboard</a>
+		<section class="content-card" aria-labelledby="manager-management-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">ADMINISTRATOR WORKSPACE</p>
+					<h1 id="manager-management-title">Manager Management</h1>
+				</div>
+			</div>
+			<p class="muted">Create manager accounts and authorize access. New accounts remain pending until authorized.</p>
+			<form id="manager-create-form" class="administrator-management-form">
+				<div class="form-field">
+					<label for="new-manager-name">Manager name</label>
+					<input id="new-manager-name" name="name" maxlength="120" required>
+				</div>
+				<div class="form-field">
+					<label for="new-manager-phone">Phone number</label>
+					<input id="new-manager-phone" name="phone" type="tel" maxlength="40">
+				</div>
+				<div class="form-field administrator-address-field">
+					<label for="new-manager-address">Address</label>
+					<input id="new-manager-address" name="address" maxlength="500">
+				</div>
+				<div class="form-actions">
+					<button class="button button-primary" type="submit">Create Manager</button>
+					<p class="form-message" id="manager-create-feedback" role="status" aria-live="polite"></p>
+				</div>
+			</form>
+			<section class="administrator-credentials" id="manager-credentials" aria-live="polite" hidden>
+				<p class="eyebrow">ONE-TIME CREDENTIALS</p>
+				<h2>Manager account credentials</h2>
+				<p>Manager ID: <strong id="credential-manager-id"></strong></p>
+				<p>Temporary password: <strong id="credential-manager-password"></strong></p>
+				<p class="muted">Keep this password private. The Manager must change it at first login.</p>
+				<button class="button button-outline" id="dismiss-manager-credentials" type="button">Dismiss credentials</button>
+			</section>
+			<form id="manager-edit-form" class="administrator-management-form administrator-edit-form" hidden>
+				<div class="administrator-edit-heading">
+					<div>
+						<h2>Edit Manager details</h2>
+						<p class="muted">Permanent Manager ID: <strong id="edit-manager-id"></strong></p>
+					</div>
+					<button class="button button-outline" id="cancel-manager-edit" type="button">Cancel</button>
+				</div>
+				<input id="edit-manager-id-value" type="hidden">
+				<div class="form-field">
+					<label for="edit-manager-name">Manager name</label>
+					<input id="edit-manager-name" name="name" maxlength="120" required>
+				</div>
+				<div class="form-field">
+					<label for="edit-manager-phone">Phone number</label>
+					<input id="edit-manager-phone" name="phone" type="tel" maxlength="40">
+				</div>
+				<div class="form-field administrator-address-field">
+					<label for="edit-manager-address">Address</label>
+					<input id="edit-manager-address" name="address" maxlength="500">
+				</div>
+				<div class="form-actions">
+					<button class="button button-primary" type="submit">Save changes</button>
+				</div>
+			</form>
+			<p class="form-message" id="manager-action-feedback" role="status" aria-live="polite"></p>
+		</section>
+		<section class="content-card" aria-labelledby="manager-list-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">MANAGER ACCOUNTS</p>
+					<h2 id="manager-list-title">All Managers</h2>
+				</div>
+			</div>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Manager ID</th>
+							<th scope="col">Name</th>
+							<th scope="col">Phone</th>
+							<th scope="col">Address</th>
+							<th scope="col">Status</th>
+							<th scope="col">Actions</th>
+						</tr>
+					</thead>
+					<tbody id="administrator-manager-rows"></tbody>
+				</table>
+				<p class="empty-state" id="administrator-manager-empty" hidden>No Manager accounts are available.</p>
+			</div>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/administrator.js" defer></script>
+</body>
+</html>

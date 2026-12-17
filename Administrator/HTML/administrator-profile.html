@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Administrator Profile | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/administrator.css">
+</head>
+<body data-administrator-page="profile">
+	<header class="app-header">
+		<a class="app-brand" href="administrator-dashboard.html">
+			<span class="brand-mark" aria-hidden="true">BW</span>
+			<span>BEEDI WORKS</span>
+		</a>
+		<div class="account-actions">
+			<span class="account-role" data-i18n="administratorWorkspace">Administrator workspace</span>
+			<button class="button button-outline" id="administrator-logout" type="button" data-i18n="logout">Log out</button>
+		</div>
+	</header>
+	<main class="page-content administrator-page">
+		<a class="button button-outline" href="administrator-dashboard.html" data-i18n="backDashboard">Back to Administrator Dashboard</a>
+		<section class="content-card" aria-labelledby="administrator-profile-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow" data-i18n="administratorWorkspace">ADMINISTRATOR WORKSPACE</p>
+					<h1 id="administrator-profile-title" data-i18n="profileTitle">Administrator Profile</h1>
+				</div>
+			</div>
+			<dl class="administrator-profile-details">
+				<div>
+					<dt data-i18n="administratorId">Administrator ID</dt>
+					<dd id="administrator-profile-id"></dd>
+				</div>
+				<div>
+					<dt data-i18n="name">Name</dt>
+					<dd id="administrator-profile-name"></dd>
+				</div>
+				<div>
+					<dt data-i18n="phone">Phone number</dt>
+					<dd id="administrator-profile-phone"></dd>
+				</div>
+			</dl>
+			<form id="administrator-profile-form" class="administrator-profile-form">
+				<div class="form-field">
+					<label for="administrator-name-input" data-i18n="name">Name</label>
+					<input id="administrator-name-input" name="name" maxlength="120" required>
+				</div>
+				<div class="form-field">
+					<label for="administrator-phone-input" data-i18n="phone">Phone number</label>
+					<input id="administrator-phone-input" name="phone" type="tel" maxlength="40">
+				</div>
+				<div class="form-actions">
+					<button class="button button-primary" type="submit" data-i18n="saveProfile">Save profile</button>
+					<p class="form-message" id="administrator-profile-feedback" role="status" aria-live="polite"></p>
+				</div>
+			</form>
+		</section>
+		<section class="content-card" aria-labelledby="administrator-password-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow" data-i18n="accountSecurity">ACCOUNT SECURITY</p>
+					<h2 id="administrator-password-title" data-i18n="changePassword">Change password</h2>
+				</div>
+			</div>
+			<p class="muted" data-i18n="passwordIntro">Enter your current password to set a new one.</p>
+			<form id="administrator-password-form" class="administrator-password-form">
+				<div class="form-field">
+					<label for="administrator-current-password" data-i18n="currentPassword">Current password</label>
+					<input id="administrator-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+				</div>
+				<div class="form-field">
+					<label for="administrator-new-password" data-i18n="newPassword">New password</label>
+					<input id="administrator-new-password" name="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+				</div>
+				<div class="form-field">
+					<label for="administrator-confirm-password" data-i18n="confirmPassword">Confirm new password</label>
+					<input id="administrator-confirm-password" name="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+				</div>
+				<div class="form-actions">
+					<button class="button button-primary" type="submit" data-i18n="savePassword">Update password</button>
+					<p class="form-message" id="administrator-password-feedback" role="status" aria-live="polite"></p>
+				</div>
+			</form>
+		</section>
+		<section class="content-card" aria-labelledby="administrator-language-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow" data-i18n="preferences">PREFERENCES</p>
+					<h2 id="administrator-language-title" data-i18n="language">Language</h2>
+				</div>
+			</div>
+			<p class="muted" data-i18n="languageIntro">Choose the language used in the Administrator workspace.</p>
+			<div class="administrator-language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="chooseLanguage">
+				<button class="button button-outline" type="button" data-language-choice="en" aria-pressed="true">English</button>
+				<button class="button button-outline" type="button" data-language-choice="kn" aria-pressed="false">ಕನ್ನಡ</button>
+			</div>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/administrator.js" defer></script>
+</body>
+</html>

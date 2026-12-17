@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#584D3D">
+	<title>Administrator Dashboard | Beedi Works</title>
+	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
+	<link rel="stylesheet" href="../CSS/administrator.css">
+</head>
+<body data-administrator-page="dashboard">
+	<header class="app-header">
+		<a class="app-brand" href="administrator-dashboard.html">
+			<span class="brand-mark" aria-hidden="true">BW</span>
+			<span>BEEDI WORKS</span>
+		</a>
+		<div class="account-actions">
+			<span class="account-role" data-i18n="administratorWorkspace">Administrator workspace</span>
+			<div class="worker-menu">
+				<button class="worker-menu-toggle" id="administrator-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="administrator-menu-panel" aria-label="Open Administrator menu" data-i18n-aria-label="menuOpen">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<circle cx="12" cy="5" r="1.5"></circle>
+						<circle cx="12" cy="12" r="1.5"></circle>
+						<circle cx="12" cy="19" r="1.5"></circle>
+					</svg>
+				</button>
+				<div class="worker-menu-panel administrator-menu-panel" id="administrator-menu-panel" role="menu" hidden>
+					<a class="worker-menu-item" role="menuitem" href="administrator-profile.html" data-i18n="profile">Administrator Profile</a>
+					<button class="worker-menu-item" id="administrator-logout" type="button" role="menuitem" data-i18n="logout">Log out</button>
+				</div>
+			</div>
+		</div>
+	</header>
+	<main class="page-content administrator-page">
+		<section class="welcome-row" aria-labelledby="administrator-welcome">
+			<div>
+				<p class="eyebrow" data-i18n="administratorWorkspace">ADMINISTRATOR WORKSPACE</p>
+				<h1 id="administrator-welcome"><span data-i18n="welcome">Welcome,</span> <span id="administrator-name">Administrator</span>.</h1>
+			</div>
+			<p class="account-id"><span data-i18n="administratorId">Administrator ID</span> <strong id="administrator-id"></strong></p>
+		</section>
+		<section class="content-card administrator-intro" aria-labelledby="administrator-dashboard-title">
+			<p class="eyebrow" data-i18n="brand">BEEDI WORKS</p>
+			<h2 id="administrator-dashboard-title" data-i18n="dashboardTitle">Administrator Dashboard</h2>
+			<p class="muted" data-i18n="dashboardIntro">You are signed in to the Administrator workspace.</p>
+			<a class="button button-primary" href="manager-management.html" data-i18n="managerManagement">Manager Management</a>
+		</section>
+	</main>
+	<script src="../../Shared/JavaScript/database.js" defer></script>
+	<script src="../JavaScript/administrator.js" defer></script>
+</body>
+</html>

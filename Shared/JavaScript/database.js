@@ -2,6 +2,14 @@
   const DATA_KEY = "beedi-demo-data";
   const SESSION_KEY = "beedi-demo-session";
 
+  const demoAdministrator = {
+    id: "ADMIN001",
+    role: "administrator",
+    name: "System Administrator",
+    password: "admin123",
+    active: true
+  };
+
   const seedData = {
     users: [
       {
@@ -27,6 +35,9 @@
         password: "worker123",
         active: true,
         managerId: "M001"
+      },
+      {
+        ...demoAdministrator
       }
     ],
     productions: [
@@ -147,6 +158,15 @@
 
     const data = JSON.parse(storedData);
     let needsWrite = false;
+    if (!Array.isArray(data.users)) {
+      throw new Error("The saved user accounts are invalid.");
+    }
+
+    if (!data.users.some((user) => user.id === demoAdministrator.id && user.role === "administrator")) {
+      data.users.push({ ...demoAdministrator });
+      needsWrite = true;
+    }
+
     if (!Object.prototype.hasOwnProperty.call(data, "payments")) {
       data.payments = seedData.payments.map((payment) => ({ ...payment }));
       needsWrite = true;
@@ -186,7 +206,7 @@
     if (!session || session.role !== role) {
       throw new Error(`This action requires a ${role} demo account.`);
     }
-    if (role === "worker" && session.mustChangePassword) {
+    if ((role === "worker" || role === "manager") && session.mustChangePassword) {
       throw new Error("Change your temporary password before continuing.");
     }
     return session;
@@ -359,7 +379,11 @@
 
   function getActiveManager(data, session) {
     const manager = data.users.find(
-      (user) => user.id === session.id && user.role === "manager" && user.active
+      (user) =>
+        user.id === session.id &&
+        user.role === "manager" &&
+        user.authorized !== false &&
+        user.active
     );
     if (!manager) {
       throw new Error("The signed-in manager account is no longer available.");
@@ -371,6 +395,22 @@
     const session = requireRole("manager");
     const data = readData();
     return { data, manager: getActiveManager(data, session) };
+  }
+
+  function getActiveAdministrator(data, session) {
+    const administrator = data.users.find(
+      (user) => user.id === session.id && user.role === "administrator" && user.active
+    );
+    if (!administrator) {
+      throw new Error("The signed-in administrator account is no longer available.");
+    }
+    return administrator;
+  }
+
+  function requireAdministratorContext() {
+    const session = requireRole("administrator");
+    const data = readData();
+    return { data, administrator: getActiveAdministrator(data, session) };
   }
 
   function getManagedWorker(data, manager, workerId) {
@@ -455,6 +495,22 @@
     return workerId;
   }
 
+  function nextManagerId(data) {
+    const numericIds = data.users
+      .filter((user) => user.role === "manager")
+      .map((user) => /^M(\d+)$/i.exec(String(user.id)))
+      .filter(Boolean)
+      .map((match) => Number(match[1]));
+    let nextNumber = numericIds.length ? Math.max(...numericIds) + 1 : 1;
+    let managerId = `M${String(nextNumber).padStart(3, "0")}`;
+    const existingIds = new Set(data.users.map((user) => String(user.id).toUpperCase()));
+    while (existingIds.has(managerId)) {
+      nextNumber += 1;
+      managerId = `M${String(nextNumber).padStart(3, "0")}`;
+    }
+    return managerId;
+  }
+
   function createTemporaryPassword() {
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
     if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
@@ -491,6 +547,35 @@
     };
   }
 
+  function normalizeManagerDetails(details) {
+    if (!details || typeof details !== "object") {
+      throw new Error("Enter the manager's details.");
+    }
+    const name = String(details.name || "").trim();
+    const phone = String(details.phone || "").trim();
+    const address = String(details.address || "").trim();
+    if (!name || name.length > 120) {
+      throw new Error("Enter a manager name no longer than 120 characters.");
+    }
+    if (phone.length > 40 || address.length > 500) {
+      throw new Error("Phone numbers must be 40 characters or fewer and addresses 500 characters or fewer.");
+    }
+    return { name, phone, address };
+  }
+
+  function getAdministratorManagedManager(data, managerId) {
+    const normalizedId = String(managerId || "").trim().toUpperCase();
+    const manager = data.users.find(
+      (user) =>
+        user.id === normalizedId &&
+        user.role === "manager"
+    );
+    if (!manager) {
+      throw new Error("The selected manager account is not available.");
+    }
+    return manager;
+  }
+
   function getManagerProfile() {
     const { data, manager } = requireManagerContext();
     return {
@@ -500,6 +585,118 @@
       active: manager.active,
       workerCount: getManagedWorkerIds(data, manager).size
     };
+  }
+
+  function getAdministratorAccount() {
+    const { administrator } = requireAdministratorContext();
+    return publicUser(administrator);
+  }
+
+  function updateAdministratorProfile(details) {
+    const { data, administrator } = requireAdministratorContext();
+    if (!details || typeof details !== "object") {
+      throw new Error("Enter the Administrator's profile details.");
+    }
+    const name = String(details.name || "").trim();
+    const phone = String(details.phone || "").trim();
+    if (!name || name.length > 120) {
+      throw new Error("Enter a name no longer than 120 characters.");
+    }
+    if (phone.length > 40) {
+      throw new Error("Phone numbers must be 40 characters or fewer.");
+    }
+    administrator.name = name;
+    administrator.phone = phone;
+    writeData(data);
+    return publicUser(administrator);
+  }
+
+  function changeAdministratorPassword(currentPassword, newPassword) {
+    const { data, administrator } = requireAdministratorContext();
+    if (String(currentPassword || "") !== administrator.password) {
+      throw new Error("The current password is incorrect.");
+    }
+    const password = String(newPassword || "");
+    if (password.length < 8 || password.length > 128) {
+      throw new Error("Choose a password between 8 and 128 characters.");
+    }
+    if (password === administrator.password) {
+      throw new Error("Choose a password different from your current password.");
+    }
+    administrator.password = password;
+    writeData(data);
+    return publicUser(administrator);
+  }
+
+  function getAdministratorManagers() {
+    const { data } = requireAdministratorContext();
+    return data.users
+      .filter((user) => user.role === "manager")
+      .sort((first, second) => first.id.localeCompare(second.id, undefined, { numeric: true }))
+      .map(publicUser);
+  }
+
+  function createManager(details) {
+    const { data } = requireAdministratorContext();
+    const managerDetails = normalizeManagerDetails(details);
+    const manager = {
+      ...managerDetails,
+      id: nextManagerId(data),
+      role: "manager",
+      password: createTemporaryPassword(),
+      active: false,
+      authorized: false,
+      mustChangePassword: true,
+      workerIds: []
+    };
+    data.users.push(manager);
+    writeData(data);
+    return { manager: publicUser(manager), temporaryPassword: manager.password };
+  }
+
+  function authorizeManager(managerId) {
+    const { data } = requireAdministratorContext();
+    const manager = getAdministratorManagedManager(data, managerId);
+    if (manager.authorized !== false) {
+      throw new Error("This manager account has already been authorized.");
+    }
+    manager.authorized = true;
+    manager.active = true;
+    writeData(data);
+    return publicUser(manager);
+  }
+
+  function updateManager(managerId, details) {
+    const { data } = requireAdministratorContext();
+    const manager = getAdministratorManagedManager(data, managerId);
+    const managerDetails = normalizeManagerDetails(details);
+    Object.assign(manager, managerDetails);
+    writeData(data);
+    return publicUser(manager);
+  }
+
+  function setManagerActive(managerId, active) {
+    const { data } = requireAdministratorContext();
+    if (typeof active !== "boolean") {
+      throw new Error("Choose whether the manager account should be active.");
+    }
+    const manager = getAdministratorManagedManager(data, managerId);
+    if (active && manager.authorized === false) {
+      throw new Error("Authorize this manager account before activating it.");
+    }
+    manager.active = active;
+    writeData(data);
+    return publicUser(manager);
+  }
+
+  function resetManagerPassword(managerId) {
+    const { data } = requireAdministratorContext();
+    const manager = getAdministratorManagedManager(data, managerId);
+    const temporaryPassword = createTemporaryPassword();
+    manager.password = temporaryPassword;
+    manager.mustChangePassword = true;
+    writeData(data);
+    return { manager: publicUser(manager), temporaryPassword };
   }
 
   function getManagedWorkers() {
@@ -736,6 +933,37 @@
     return publicUser(worker);
   }
 
+  function changeOwnManagerTemporaryPassword(newPassword) {
+    const session = getSession();
+    if (!session || session.role !== "manager" || !session.mustChangePassword) {
+      throw new Error("No temporary-password change is required for this session.");
+    }
+    const password = String(newPassword || "");
+    if (password.length < 8 || password.length > 128) {
+      throw new Error("Choose a password between 8 and 128 characters.");
+    }
+    const data = readData();
+    const manager = data.users.find(
+      (user) =>
+        user.id === session.id &&
+        user.role === "manager" &&
+        user.authorized !== false &&
+        user.active
+    );
+    if (!manager || !manager.mustChangePassword) {
+      throw new Error("The temporary-password account is no longer available.");
+    }
+    if (password === manager.password) {
+      throw new Error("Choose a password different from the temporary password.");
+    }
+    manager.password = password;
+    manager.mustChangePassword = false;
+    writeData(data);
+    session.mustChangePassword = false;
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return publicUser(manager);
+  }
+
   window.BeediDemo = Object.freeze({
     authenticate(userId, password, role) {
       const normalizedId = String(userId || "").trim().toUpperCase();
@@ -744,6 +972,7 @@
           candidate.id === normalizedId &&
           candidate.role === role &&
           candidate.active &&
+          (candidate.role !== "manager" || candidate.authorized !== false) &&
           candidate.password === password
       );
       if (!user) return null;
@@ -763,6 +992,15 @@
     sendWorkerMessage,
     submitProduction,
     getManagerProfile,
+    getAdministratorAccount,
+    updateAdministratorProfile,
+    changeAdministratorPassword,
+    getAdministratorManagers,
+    createManager,
+    authorizeManager,
+    updateManager,
+    setManagerActive,
+    resetManagerPassword,
     getManagedWorkers,
     registerManagedWorker,
     updateManagedWorker,
@@ -774,6 +1012,7 @@
     sendManagerMessage,
     getManagerNotifications,
     markManagerNotificationRead,
-    changeOwnTemporaryPassword
+    changeOwnTemporaryPassword,
+    changeOwnManagerTemporaryPassword
   });
 })();
