@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Administrator Dashboard | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/administrator.css">
@@ -43,7 +43,24 @@
 			<p class="eyebrow" data-i18n="brand">BEEDI WORKS</p>
 			<h2 id="administrator-dashboard-title" data-i18n="dashboardTitle">Administrator Dashboard</h2>
 			<p class="muted" data-i18n="dashboardIntro">You are signed in to the Administrator workspace.</p>
-			<a class="button button-primary" href="manager-management.html" data-i18n="managerManagement">Manager Management</a>
+		</section>
+		<nav class="administrator-shortcuts" aria-label="Administrator dashboard shortcuts" data-i18n-aria-label="dashboardTitle">
+			<a class="manager-card" href="manager-management.html"><span class="manager-card-icon" aria-hidden="true">01</span><span class="manager-card-title" data-i18n="managerManagement">Manager Management</span><span class="manager-card-description" data-i18n="managerShortcutDescription">Create and manage manager access.</span></a>
+			<a class="manager-card" href="#wage-rate-title"><span class="manager-card-icon" aria-hidden="true">02</span><span class="manager-card-title" data-i18n="wageRates">Wage Rates</span><span class="manager-card-description" data-i18n="wageRatesShortcutDescription">Review and update effective rates.</span></a>
+			<a class="manager-card" href="administrator-profile.html"><span class="manager-card-icon" aria-hidden="true">03</span><span class="manager-card-title" data-i18n="profileTitle">Administrator Profile</span><span class="manager-card-description" data-i18n="profileShortcutDescription">Update your details and preferences.</span></a>
+		</nav>
+		<section class="content-card" aria-labelledby="wage-rate-title">
+			<div class="section-heading"><div><p class="eyebrow">WAGE ADMINISTRATION</p><h2 id="wage-rate-title">Wage rates per 1,000 beedis</h2></div></div>
+			<form id="wage-rate-form" class="administrator-management-form">
+				<div class="form-field"><label for="wage-rate-effective-date">Effective from</label><input id="wage-rate-effective-date" name="effectiveDate" type="date" required></div>
+				<div class="form-field"><label for="wage-rate-grade-a">Grade A (INR)</label><input id="wage-rate-grade-a" name="gradeA" type="number" min="0" step="0.01" required></div>
+				<div class="form-field"><label for="wage-rate-grade-b">Grade B (INR)</label><input id="wage-rate-grade-b" name="gradeB" type="number" min="0" step="0.01" required></div>
+				<div class="form-field"><label for="wage-rate-grade-c">Grade C (INR)</label><input id="wage-rate-grade-c" name="gradeC" type="number" min="0" step="0.01" required></div>
+				<div class="form-field"><label for="wage-rate-rejected">Rejected (INR)</label><input id="wage-rate-rejected" name="rejected" type="number" min="0" step="0.01" required></div>
+				<div class="form-field"><label for="wage-rate-reason">Reason for change</label><input id="wage-rate-reason" name="reason" maxlength="500" required></div>
+				<div class="form-actions"><button class="button button-primary" type="submit">Save new rates</button><p class="form-message" id="wage-rate-feedback" role="status" aria-live="polite"></p></div>
+			</form>
+			<div class="table-wrap"><table><thead><tr><th>Effective date</th><th>Grade A</th><th>Grade B</th><th>Grade C</th><th>Rejected</th><th>Administrator</th><th>Changed at</th><th>Reason</th></tr></thead><tbody id="wage-rate-history"></tbody></table><p class="empty-state" id="wage-rate-empty">No wage rates configured. Historical rates will not be inferred.</p></div>
 		</section>
 	</main>
 	<script src="../../Shared/JavaScript/database.js" defer></script>

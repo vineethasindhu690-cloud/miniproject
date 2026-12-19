@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Worker Home | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/worker-home.css">
@@ -39,18 +39,19 @@
 	</header>
 
 	<main class="page-content worker-home">
+		<section class="welcome-row" aria-labelledby="worker-home-title">
+			<div>
+				<p class="eyebrow" data-i18n="common.workerWorkspace">WORKER WORKSPACE</p>
+				<h1 id="worker-home-title"><span data-i18n="home.welcome">Welcome,</span> <span id="home-worker-name">Worker</span>.</h1>
+				<p class="muted" data-i18n="home.chooseSection">Choose a section to get started.</p>
+			</div>
+		</section>
+		<section class="summary-grid worker-wage-summary" aria-label="Your wage summary">
+			<article class="summary-card"><p class="summary-label" data-i18n="wages.earned">Approved wages earned</p><p class="summary-value" id="worker-approved-wages">₹0</p></article>
+			<article class="summary-card"><p class="summary-label" data-i18n="wages.paid">Payments received</p><p class="summary-value" id="worker-wages-paid">₹0</p></article>
+			<article class="summary-card"><p class="summary-label" data-i18n="wages.outstanding">Outstanding balance</p><p class="summary-value" id="worker-wages-outstanding">₹0</p></article>
+		</section>
 		<nav class="worker-home-grid" data-i18n-aria-label="home.navigationLabel" aria-label="Worker dashboard sections">
-			<a class="home-card" href="worker-profile.html">
-				<span class="home-card-icon" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-						<circle cx="12" cy="8" r="3.5"></circle>
-						<path d="M5 20c.7-3.5 3.2-5.3 7-5.3s6.3 1.8 7 5.3"></path>
-					</svg>
-				</span>
-				<span class="home-card-title" data-i18n="menu.profile">My Profile</span>
-				<span class="home-card-description" data-i18n="home.profileDescription">View your details</span>
-			</a>
-
 			<a class="home-card" href="work-management.html">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -84,25 +85,15 @@
 				<span class="home-card-description" data-i18n="home.paymentDescription">View payments and earnings</span>
 			</a>
 
-			<a class="home-card" href="notifications.html">
+			<a class="home-card" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="nav.scholarshipExternal" aria-label="Beedi Scholarship (opens in a new tab)">
 				<span class="home-card-icon" aria-hidden="true">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path>
+						<path d="m2 9 10-6 10 6-10 6L2 9z"></path>
+						<path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9v6"></path>
 					</svg>
 				</span>
-				<span class="home-card-title" data-i18n="home.notifications">Notifications</span>
-				<span class="home-card-description" data-i18n="home.notificationsDescription">Check updates and notices</span>
-			</a>
-
-			<a class="home-card" href="contact-manager.html">
-				<span class="home-card-icon" aria-hidden="true">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M4 5h16v12H9l-5 4z"></path>
-						<path d="M8 9h8M8 13h5"></path>
-					</svg>
-				</span>
-				<span class="home-card-title" data-i18n="menu.helpContact">Contact Manager</span>
-				<span class="home-card-description" data-i18n="home.contactDescription">Message your manager</span>
+				<span class="home-card-title" data-i18n="nav.scholarship">Beedi Scholarship</span>
+				<span class="home-card-description" data-i18n="home.scholarshipDescription">Visit the official National Scholarship Portal for scholarship information.</span>
 			</a>
 		</nav>
 	</main>
@@ -149,5 +140,6 @@
 	<script src="../../Shared/JavaScript/database.js" defer></script>
 	<script src="../JavaScript/worker-ui.js" defer></script>
 	<script src="../JavaScript/worker-home.js" defer></script>
+	<script src="../JavaScript/worker.js" defer></script>
 </body>
 </html>

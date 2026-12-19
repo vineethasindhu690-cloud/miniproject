@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Manager Home | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/manager.css">
@@ -37,8 +37,10 @@
 			<div><p class="eyebrow" data-i18n="managerWorkspace">MANAGER WORKSPACE</p><h1><span data-i18n="welcome">Welcome,</span> <span id="manager-name">Manager</span>.</h1></div>
 			<p class="account-id"><span data-i18n="managerId">Manager ID</span> <strong id="manager-id"></strong></p>
 		</section>
-		<section class="manager-summary-grid" aria-label="Manager summary">
+		<section class="manager-summary-grid summary-grid" aria-label="Manager summary">
 			<article class="summary-card"><p class="summary-label" data-i18n="managedWorkers">Managed workers</p><p class="summary-value" id="manager-worker-count">0</p></article>
+			<article class="summary-card"><p class="summary-label" data-i18n="pendingInspections">Batches awaiting inspection</p><p class="summary-value" id="manager-inspection-count">0</p></article>
+			<article class="summary-card"><p class="summary-label" data-i18n="pendingApprovals">Wage statements awaiting approval</p><p class="summary-value" id="manager-pending-approval-count">0</p></article>
 		</section>
 		<nav class="manager-home-grid" aria-label="Manager dashboard features" data-i18n-aria-label="managerNavigation">
 			<a class="manager-card" href="manager-profile.html"><span class="manager-card-icon" aria-hidden="true">01</span><span class="manager-card-title" data-i18n="profile">Manager Profile</span><span class="manager-card-description" data-i18n="profileDescription">View your manager details.</span></a>

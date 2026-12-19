@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Administrator Profile | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/administrator.css">
@@ -16,6 +16,12 @@
 		</a>
 		<div class="account-actions">
 			<span class="account-role" data-i18n="administratorWorkspace">Administrator workspace</span>
+			<div class="worker-menu">
+				<button class="worker-menu-toggle" id="administrator-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="administrator-menu-panel" aria-label="Open Administrator menu" data-i18n-aria-label="menuOpen">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg>
+				</button>
+				<div class="worker-menu-panel administrator-menu-panel" id="administrator-menu-panel" role="menu" hidden></div>
+			</div>
 			<button class="button button-outline" id="administrator-logout" type="button" data-i18n="logout">Log out</button>
 		</div>
 	</header>

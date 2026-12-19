@@ -188,6 +188,15 @@
       throw new Error("The saved notifications are invalid.");
     }
 
+    ["wageRates", "inspections", "inspectionHistory", "wageStatements"].forEach((key) => {
+      if (!Object.prototype.hasOwnProperty.call(data, key)) {
+        data[key] = [];
+        needsWrite = true;
+      } else if (!Array.isArray(data[key])) {
+        throw new Error(`The saved ${key} records are invalid.`);
+      }
+    });
+
     if (needsWrite) writeData(data);
     return data;
   }
@@ -248,6 +257,300 @@
     return data.payments
       .filter((payment) => payment.workerId === worker.id)
       .sort((first, second) => second.paymentDate.localeCompare(first.paymentDate));
+  }
+
+  function getApplicableWageRate(data, productionDate) {
+    return data.wageRates
+      .filter((rate) => rate.effectiveDate <= productionDate)
+      .sort((first, second) =>
+        second.effectiveDate.localeCompare(first.effectiveDate) ||
+        second.createdAt.localeCompare(first.createdAt)
+      )[0] || null;
+  }
+
+  function calculateBatchWage(production, inspection, rate) {
+    const gradeWages = {
+      gradeA: inspection.gradeA * rate.gradeA / 1000,
+      gradeB: inspection.gradeB * rate.gradeB / 1000,
+      gradeC: inspection.gradeC * rate.gradeC / 1000,
+      rejected: inspection.rejected * rate.rejected / 1000
+    };
+    const unroundedWage = Object.values(gradeWages).reduce((total, wage) => total + wage, 0);
+    return {
+      productionId: production.id,
+      batchNumber: production.batchNumber,
+      productionDate: production.productionDate,
+      quantity: production.quantity,
+      grades: {
+        gradeA: inspection.gradeA,
+        gradeB: inspection.gradeB,
+        gradeC: inspection.gradeC,
+        rejected: inspection.rejected
+      },
+      rates: {
+        gradeA: rate.gradeA,
+        gradeB: rate.gradeB,
+        gradeC: rate.gradeC,
+        rejected: rate.rejected
+      },
+      rateEffectiveDate: rate.effectiveDate,
+      wageRateId: rate.id,
+      rateAdministratorId: rate.administratorId,
+      rateCreatedAt: rate.createdAt,
+      inspectedBy: inspection.managerId,
+      inspectedAt: inspection.inspectedAt,
+      gradeWages,
+      unroundedWage,
+      wage: Math.round(unroundedWage),
+      calculatedWage: Math.round(unroundedWage)
+    };
+  }
+
+  function mondayOf(date) {
+    const [year, month, day] = date.split("-").map(Number);
+    const value = new Date(Date.UTC(year, month - 1, day));
+    value.setUTCDate(value.getUTCDate() - (value.getUTCDay() + 6) % 7);
+    return value.toISOString().slice(0, 10);
+  }
+
+  function getStatementBalance(data, workerId) {
+    const approved = data.wageStatements
+      .filter((statement) => statement.workerId === workerId && statement.status === "Approved")
+      .reduce((total, statement) => total + statement.totalWages, 0);
+    const paid = data.payments
+      .filter((payment) => payment.workerId === workerId && payment.status === "Paid" && !payment.isSample)
+      .reduce((total, payment) => total + Number(payment.amount), 0);
+    return Math.max(0, approved - paid);
+  }
+
+  function materializeWageStatements(data, workerIds) {
+    const allowedWorkers = new Set(workerIds);
+    const groups = new Map();
+    data.productions.forEach((production) => {
+      if (!allowedWorkers.has(production.workerId)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(production.productionDate || "")) return;
+      const [year, month, day] = production.productionDate.split("-").map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 ||
+          date.getUTCDate() !== day) return;
+      const inspection = data.inspections.find((item) => item.productionId === production.id);
+      if (!inspection) return;
+      const rate = getApplicableWageRate(data, production.productionDate);
+      if (!rate) return;
+      const weekStart = mondayOf(production.productionDate);
+      const key = `${production.workerId}|${weekStart}`;
+      if (!groups.has(key)) groups.set(key, { workerId: production.workerId, weekStart, batches: [] });
+      groups.get(key).batches.push(calculateBatchWage(production, inspection, rate));
+    });
+
+    let changed = false;
+    groups.forEach((group) => {
+      const weekEndDate = new Date(`${group.weekStart}T00:00:00.000Z`);
+      weekEndDate.setUTCDate(weekEndDate.getUTCDate() + 6);
+      const weekEnd = weekEndDate.toISOString().slice(0, 10);
+      let statements = data.wageStatements.filter((statement) =>
+        statement.workerId === group.workerId &&
+        statement.weekStart === group.weekStart
+      );
+      const approved = statements.find((statement) =>
+        statement.status === "Approved" && !statement.supplementOf
+      );
+      if (!approved) {
+        let statement = statements.find((item) => item.status !== "Approved" && !item.supplementOf);
+        if (!statement) {
+          statement = {
+            id: `WAGE-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            workerId: group.workerId,
+            weekStart: group.weekStart,
+            weekEnd,
+            status: "Pending",
+            createdAt: new Date().toISOString(),
+            batches: [],
+            totalWages: 0
+          };
+          data.wageStatements.push(statement);
+        }
+        statement.batches = group.batches;
+        statement.totalWages = group.batches.reduce((total, batch) => total + batch.wage, 0);
+        changed = true;
+        return;
+      }
+
+      const latestBatchSnapshots = new Map();
+      statements
+        .filter((statement) => statement.status === "Approved")
+        .sort((first, second) =>
+          String(first.approvedAt || "").localeCompare(String(second.approvedAt || ""))
+        )
+        .forEach((statement) => statement.batches.forEach((batch) =>
+          latestBatchSnapshots.set(batch.productionId, batch)
+        ));
+      const changedBatches = group.batches.flatMap((batch) => {
+        const previous = latestBatchSnapshots.get(batch.productionId);
+        if (!previous) return [batch];
+        const difference = batch.calculatedWage - Number(previous.calculatedWage ?? previous.wage);
+        return difference
+          ? [{ ...batch, previousWage: Number(previous.calculatedWage ?? previous.wage), wage: difference, isCorrection: true }]
+          : [];
+      });
+      if (!changedBatches.length) return;
+      let supplementary = statements.find((statement) =>
+        statement.status !== "Approved" && statement.supplementOf === approved.id
+      );
+      if (!supplementary) {
+        supplementary = {
+          id: `WAGE-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          workerId: group.workerId,
+          weekStart: group.weekStart,
+          weekEnd,
+          supplementOf: approved.id,
+          status: "Pending",
+          createdAt: new Date().toISOString(),
+          batches: [],
+          totalWages: 0
+        };
+        data.wageStatements.push(supplementary);
+      }
+      supplementary.batches = changedBatches;
+      supplementary.totalWages = changedBatches.reduce((total, batch) => total + batch.wage, 0);
+      changed = true;
+    });
+    if (changed) writeData(data);
+  }
+
+  function getAdministratorWageRates() {
+    const { data } = requireAdministratorContext();
+    return data.wageRates.slice().sort((first, second) =>
+      second.effectiveDate.localeCompare(first.effectiveDate) ||
+      second.createdAt.localeCompare(first.createdAt)
+    );
+  }
+
+  function setAdministratorWageRate(details) {
+    const { data, administrator } = requireAdministratorContext();
+    const effectiveDate = String(details.effectiveDate || "");
+    const reason = String(details.reason || "").trim();
+    const rates = {
+      gradeA: Number(details.gradeA),
+      gradeB: Number(details.gradeB),
+      gradeC: Number(details.gradeC),
+      rejected: Number(details.rejected)
+    };
+    if (!effectiveDate) throw new Error("Choose a wage rate effective date.");
+    managerDateFilter({ fromDate: effectiveDate });
+    if (!Object.values(rates).every((rate) => Number.isFinite(rate) && rate >= 0)) {
+      throw new Error("Enter valid non-negative rates for all four grades.");
+    }
+    if (rates.rejected >= rates.gradeC) {
+      throw new Error("The rejected rate must be lower than the Grade C rate.");
+    }
+    if (!reason) throw new Error("Enter a reason for changing the wage rates.");
+    if (data.wageRates.some((rate) => rate.effectiveDate === effectiveDate)) {
+      throw new Error("A wage rate already exists for this effective date.");
+    }
+    const rate = {
+      id: `RATE-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      ...rates,
+      effectiveDate,
+      administratorId: administrator.id,
+      createdAt: new Date().toISOString(),
+      reason
+    };
+    data.wageRates.push(rate);
+    writeData(data);
+    return { ...rate };
+  }
+
+  function getMyWageStatements() {
+    const session = requireRole("worker");
+    const data = readData();
+    const worker = getActiveWorker(data, session);
+    materializeWageStatements(data, [worker.id]);
+    return data.wageStatements
+      .filter((statement) => statement.workerId === worker.id)
+      .map((statement) => ({ ...statement }))
+      .sort((first, second) => second.weekStart.localeCompare(first.weekStart));
+  }
+
+  function getManagedWageStatements() {
+    const { data, manager } = requireManagerContext();
+    const workerIds = getManagedWorkerIds(data, manager);
+    materializeWageStatements(data, workerIds);
+    return data.wageStatements
+      .filter((statement) => workerIds.has(statement.workerId))
+      .map((statement) => ({ ...statement }))
+      .sort((first, second) =>
+        second.weekStart.localeCompare(first.weekStart) ||
+        first.workerId.localeCompare(second.workerId)
+      );
+  }
+
+  function approveManagedWageStatement(statementId) {
+    const { data, manager } = requireManagerContext();
+    const statement = data.wageStatements.find((item) => item.id === statementId);
+    if (!statement) throw new Error("The wage statement is not available.");
+    getManagedWorker(data, manager, statement.workerId);
+    if (statement.status === "Approved") throw new Error("Approved wage statements cannot be changed.");
+    if (!statement.batches.length) throw new Error("The statement has no inspected batches to approve.");
+    statement.status = "Approved";
+    statement.approvedBy = manager.id;
+    statement.approvedAt = new Date().toISOString();
+    writeData(data);
+    return { ...statement };
+  }
+
+  function inspectManagedProduction(productionId, details) {
+    const { data, manager } = requireManagerContext();
+    const production = data.productions.find((item) => item.id === productionId);
+    if (!production) throw new Error("The production batch is not available.");
+    getManagedWorker(data, manager, production.workerId);
+    if (production.managerId && production.managerId !== manager.id) {
+      throw new Error("Only the owning manager can inspect this production.");
+    }
+    const quantities = {
+      gradeA: Number(details.gradeA),
+      gradeB: Number(details.gradeB),
+      gradeC: Number(details.gradeC),
+      rejected: Number(details.rejected)
+    };
+    if (!Object.values(quantities).every((quantity) => Number.isInteger(quantity) && quantity >= 0) ||
+        Object.values(quantities).reduce((total, quantity) => total + quantity, 0) !== production.quantity) {
+      throw new Error("Grade A, B, C and Rejected quantities must be whole numbers that total the submitted quantity.");
+    }
+    const existing = data.inspections.find((item) => item.productionId === production.id);
+    const correctionReason = String(details.correctionReason || "").trim();
+    if (existing && !correctionReason) {
+      throw new Error("A correction reason is required to change an approved inspection.");
+    }
+    if (existing) {
+      data.inspectionHistory.push({
+        ...existing,
+        historyId: `INSPECTION-HISTORY-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        changedAt: new Date().toISOString(),
+        changedBy: manager.id,
+        correctionReason
+      });
+    }
+    const inspection = {
+      productionId: production.id,
+      workerId: production.workerId,
+      managerId: manager.id,
+      ...quantities,
+      status: "Approved",
+      inspectedAt: new Date().toISOString(),
+      correctionReason: existing ? correctionReason : ""
+    };
+    if (existing) Object.assign(existing, inspection);
+    else data.inspections.push(inspection);
+    data.inspectionHistory.push({
+      ...inspection,
+      historyId: `INSPECTION-HISTORY-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      changedAt: inspection.inspectedAt,
+      changedBy: manager.id
+    });
+    writeData(data);
+    materializeWageStatements(data, [production.workerId]);
+    return { ...inspection };
   }
 
   function getActiveWorker(data, session) {
@@ -767,6 +1070,10 @@
         (!record.managerId || record.managerId === manager.id) &&
         isWithinDateRange(record.productionDate, dateRange)
       )
+      .map((record) => ({
+        ...record,
+        inspection: data.inspections.find((inspection) => inspection.productionId === record.id) || null
+      }))
       .sort((first, second) => second.submittedAt.localeCompare(first.submittedAt));
   }
 
@@ -796,9 +1103,7 @@
     const amount = Number(details.amount);
     const paymentDate = String(details.paymentDate || "");
     const method = String(details.method || "");
-    const status = String(details.status || "");
     const validMethod = ["Cash", "UPI", "Bank transfer"].includes(method);
-    const validStatus = ["Paid", "Pending"].includes(status);
     if (!Number.isFinite(amount) || amount <= 0) {
       throw new Error("Enter a payment amount greater than zero.");
     }
@@ -806,9 +1111,15 @@
       throw new Error("Enter a valid payment date.");
     }
     managerDateFilter({ fromDate: paymentDate });
-    if (!validMethod || !validStatus) {
-      throw new Error("Choose a supported payment method and status.");
+    if (!validMethod) {
+      throw new Error("Choose a supported payment method.");
     }
+    materializeWageStatements(data, [worker.id]);
+    const outstanding = getStatementBalance(data, worker.id);
+    if (amount > outstanding) {
+      throw new Error("Payment cannot exceed the worker's approved outstanding wages.");
+    }
+    if (outstanding <= 0) throw new Error("There are no approved outstanding wages to pay.");
 
     const payment = {
       id: createPaymentId(data.payments),
@@ -817,7 +1128,7 @@
       paymentDate,
       amount,
       method,
-      status,
+      status: "Paid",
       isSample: false,
       recordedAt: new Date().toISOString()
     };
@@ -1008,6 +1319,12 @@
     getManagedProduction,
     getManagedPayments,
     recordManagedPayment,
+    getAdministratorWageRates,
+    setAdministratorWageRate,
+    inspectManagedProduction,
+    getManagedWageStatements,
+    approveManagedWageStatement,
+    getMyWageStatements,
     getManagedConversation,
     sendManagerMessage,
     getManagerNotifications,

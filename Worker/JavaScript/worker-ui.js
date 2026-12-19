@@ -17,10 +17,22 @@
       "common.time": "Time",
       "menu.open": "Open worker menu",
       "menu.profile": "My Profile",
+      "menu.quickProfile": "Quick profile",
       "menu.language": "Language",
       "menu.help": "Help & Support",
       "menu.logout": "Logout",
       "menu.helpContact": "Contact Manager",
+      "nav.label": "MAIN MENU",
+      "nav.dashboard": "Dashboard",
+      "nav.production": "My Production",
+      "nav.wages": "My Wages",
+      "nav.payments": "Payment History",
+      "nav.feedback": "Manager Feedback",
+      "nav.notifications": "Notifications",
+      "nav.profile": "My Profile",
+      "nav.scholarship": "Beedi Scholarship",
+      "nav.scholarshipExternal": "Beedi Scholarship (opens in a new tab)",
+      "home.scholarshipDescription": "Visit the official National Scholarship Portal for scholarship information.",
       "language.choose": "Choose language",
       "profile.title": "My Profile",
       "profile.nameLabel": "Name",
@@ -76,7 +88,9 @@
       "payments.method.Bank transfer": "Bank transfer",
       "payments.sample": "sample",
       "wages.eyebrow": "YOUR WAGES",
-      "wages.unavailable": "Wage calculation is not available yet. The wage rate and calculation rules need to be set first.",
+      "wages.earned": "Approved wages earned",
+      "wages.paid": "Payments received",
+      "wages.outstanding": "Outstanding balance",
       "notifications.eyebrow": "UPDATES",
       "notifications.unavailable": "Worker notifications are not available yet. Updates will appear here when that feature is added.",
       "contact.eyebrow": "STAY IN TOUCH",
@@ -130,10 +144,22 @@
       "common.time": "ಸಮಯ",
       "menu.open": "ಕಾರ್ಮಿಕರ ಮೆನು ತೆರೆಯಿರಿ",
       "menu.profile": "ನನ್ನ ವಿವರ",
+      "menu.quickProfile": "ತ್ವರಿತ ವಿವರ",
       "menu.language": "ಭಾಷೆ",
       "menu.help": "ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ",
       "menu.logout": "ಲಾಗ್‌ಔಟ್",
       "menu.helpContact": "ವ್ಯವಸ್ಥಾಪಕರನ್ನು ಸಂಪರ್ಕಿಸಿ",
+      "nav.label": "ಮುಖ್ಯ ಮೆನು",
+      "nav.dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      "nav.production": "ನನ್ನ ಉತ್ಪಾದನೆ",
+      "nav.wages": "ನನ್ನ ವೇತನ",
+      "nav.payments": "ಪಾವತಿ ಇತಿಹಾಸ",
+      "nav.feedback": "ವ್ಯವಸ್ಥಾಪಕರ ಪ್ರತಿಕ್ರಿಯೆ",
+      "nav.notifications": "ಅಧಿಸೂಚನೆಗಳು",
+      "nav.profile": "ನನ್ನ ವಿವರ",
+      "nav.scholarship": "ಬೀಡಿ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "nav.scholarshipExternal": "ಬೀಡಿ ವಿದ್ಯಾರ್ಥಿವೇತನ (ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ)",
+      "home.scholarshipDescription": "ವಿದ್ಯಾರ್ಥಿವೇತನ ಮಾಹಿತಿಗಾಗಿ ಅಧಿಕೃತ ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್‌ಗೆ ಭೇಟಿ ನೀಡಿ.",
       "language.choose": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
       "profile.title": "ನನ್ನ ವಿವರ",
       "profile.nameLabel": "ಹೆಸರು",
@@ -189,7 +215,9 @@
       "payments.method.Bank transfer": "ಬ್ಯಾಂಕ್ ವರ್ಗಾವಣೆ",
       "payments.sample": "ಮಾದರಿ",
       "wages.eyebrow": "ನಿಮ್ಮ ವೇತನ",
-      "wages.unavailable": "ವೇತನ ಲೆಕ್ಕಾಚಾರ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಮೊದಲು ವೇತನ ದರ ಮತ್ತು ಲೆಕ್ಕಾಚಾರದ ನಿಯಮಗಳನ್ನು ಹೊಂದಿಸಬೇಕು.",
+      "wages.earned": "ಅನುಮೋದಿತ ಗಳಿಸಿದ ವೇತನ",
+      "wages.paid": "ಸ್ವೀಕರಿಸಿದ ಪಾವತಿಗಳು",
+      "wages.outstanding": "ಬಾಕಿ ಮೊತ್ತ",
       "notifications.eyebrow": "ನವೀಕರಣಗಳು",
       "notifications.unavailable": "ಕಾರ್ಮಿಕರ ಅಧಿಸೂಚನೆಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಈ ವೈಶಿಷ್ಟ್ಯ ಸೇರಿಸಿದಾಗ ನವೀಕರಣಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
       "contact.eyebrow": "ಸಂಪರ್ಕದಲ್ಲಿರಿ",
@@ -292,6 +320,85 @@
     languageToggle.setAttribute("aria-expanded", "false");
   }
 
+  function createSidebarIcon(type) {
+    const paths = {
+      dashboard: ["M3 10.5 12 3l9 7.5", "M5 9.5V21h14V9.5", "M9 21v-7h6v7"],
+      production: ["M3 8h18v12H3z", "M8 8V5h8v3", "M3 12h18", "M10 12v2h4v-2"],
+      wages: ["M5 3h14v18H5z", "M8 7h8v3H8z", "M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"],
+      payments: ["M3 5h18v14H3z", "M7 9h10M7 13h5", "M15 16h3"],
+      feedback: ["M4 5h16v12H9l-5 4z", "M8 9h8M8 13h5"],
+      notifications: ["M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9", "M10 21h4"],
+      profile: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8", "M4 21c.8-4 3.4-6 8-6s7.2 2 8 6"],
+      scholarship: ["m2 9 10-6 10 6-10 6L2 9z", "M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5", "M22 9v6"]
+    };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("sidebar-icon");
+    paths[type].forEach((pathData) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", pathData);
+      svg.append(path);
+    });
+    return svg;
+  }
+
+  function initializeSidebar(menuPanel) {
+    if (menuPanel.querySelector(".sidebar-navigation")) return;
+    const brand = document.createElement("div");
+    brand.className = "sidebar-brand";
+    const mark = document.createElement("span");
+    mark.className = "sidebar-brand-mark";
+    mark.textContent = "BW";
+    const title = document.createElement("span");
+    title.textContent = "BEEDI WORKS";
+    brand.append(mark, title);
+
+    const label = document.createElement("p");
+    label.className = "sidebar-section-label";
+    label.dataset.i18n = "nav.label";
+    const nav = document.createElement("nav");
+    nav.className = "sidebar-navigation";
+    nav.dataset.i18nAriaLabel = "home.navigationLabel";
+    nav.setAttribute("aria-label", translate("home.navigationLabel"));
+    const links = [
+      ["worker-home.html", "nav.dashboard", "dashboard", "home"],
+      ["work-management.html", "nav.production", "production", "work-management"],
+      ["wage-calculation.html", "nav.wages", "wages", "wage-calculation"],
+      ["payment-history.html", "nav.payments", "payments", "payment-history"],
+      ["contact-manager.html", "nav.feedback", "feedback", "contact"],
+      ["notifications.html", "nav.notifications", "notifications", "notifications"],
+      ["worker-profile.html", "nav.profile", "profile", "profile"],
+      ["https://scholarships.gov.in/", "nav.scholarship", "scholarship"]
+    ];
+    const currentPage = window.location.pathname.split("/").pop();
+    links.forEach(([href, translationKey, iconName]) => {
+      const link = document.createElement("a");
+      link.className = "worker-menu-item";
+      link.href = href;
+      link.setAttribute("role", "menuitem");
+      if (href.startsWith("https://")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.dataset.i18nAriaLabel = "nav.scholarshipExternal";
+      }
+      link.append(createSidebarIcon(iconName));
+      const text = document.createElement("span");
+      text.className = "sidebar-link-label";
+      text.dataset.i18n = translationKey;
+      text.textContent = translate(translationKey);
+      link.append(text);
+      if (href === currentPage) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
+      nav.append(link);
+    });
+    menuPanel.prepend(nav);
+    menuPanel.prepend(label);
+    menuPanel.prepend(brand);
+  }
+
   function init(worker) {
     const menuToggle = document.querySelector("#worker-menu-toggle");
     const menuPanel = document.querySelector("#worker-menu-panel");
@@ -310,6 +417,9 @@
     const helpContactLink = helpDialog.querySelector(".worker-help-link");
     helpContactLink.href = "contact-manager.html";
 
+    initializeSidebar(menuPanel);
+    const quickProfileAction = menuPanel.querySelector('[data-menu-action="profile"]');
+    if (quickProfileAction) quickProfileAction.dataset.i18n = "menu.quickProfile";
     applyTranslations();
 
     menuToggle.addEventListener("click", () => {

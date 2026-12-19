@@ -56,6 +56,55 @@ function renderPayments(payments) {
   });
 }
 
+function renderWageSummary() {
+  const statements = window.BeediDemo.getMyWageStatements();
+  const approved = statements.filter((statement) => statement.status === "Approved");
+  const earned = approved.reduce((total, statement) => total + statement.totalWages, 0);
+  const paid = window.BeediDemo.getMyPayments()
+    .filter((payment) => payment.status === "Paid" && !payment.isSample)
+    .reduce((total, payment) => total + Number(payment.amount), 0);
+  document.querySelector("#worker-approved-wages").textContent = window.WorkerUI.formatCurrency(
+    earned
+  );
+  document.querySelector("#worker-wages-paid").textContent = window.WorkerUI.formatCurrency(
+    Math.min(Math.max(0, earned), paid)
+  );
+  document.querySelector("#worker-wages-outstanding").textContent = window.WorkerUI.formatCurrency(
+    Math.max(0, earned - paid)
+  );
+  return statements;
+}
+
+function renderWages() {
+  const statements = renderWageSummary();
+  const rows = document.querySelector("#worker-wage-rows");
+  if (!rows) return;
+  const batches = statements.flatMap((statement) =>
+    statement.batches.map((batch) => ({ ...batch, statement }))
+  );
+  rows.replaceChildren();
+  document.querySelector("#worker-wage-empty").hidden = batches.length > 0;
+  batches.forEach((batch) => {
+    const row = document.createElement("tr");
+    const statement = batch.statement;
+    const values = [
+      `${statement.weekStart} - ${statement.weekEnd}${statement.supplementOf ? " (Supplement)" : ""}`,
+      `${batch.batchNumber}${batch.isCorrection ? " (Correction adjustment)" : ""}`,
+      batch.productionDate,
+      `${batch.grades.gradeA} / ${batch.grades.gradeB} / ${batch.grades.gradeC} / ${batch.grades.rejected}`,
+      `${batch.rates.gradeA} / ${batch.rates.gradeB} / ${batch.rates.gradeC} / ${batch.rates.rejected}`,
+      `${batch.gradeWages.gradeA.toFixed(2)} / ${batch.gradeWages.gradeB.toFixed(2)} / ${batch.gradeWages.gradeC.toFixed(2)} / ${batch.gradeWages.rejected.toFixed(2)}`,
+      batch.isCorrection
+        ? `${window.WorkerUI.formatCurrency(batch.wage)} adjustment; revised from ${window.WorkerUI.formatCurrency(batch.previousWage)} to ${window.WorkerUI.formatCurrency(batch.calculatedWage)}`
+        : window.WorkerUI.formatCurrency(batch.wage),
+      window.WorkerUI.formatCurrency(statement.totalWages),
+      statement.status
+    ];
+    values.forEach((value) => addCell(row, value));
+    rows.append(row);
+  });
+}
+
 function formatMessageDateTime(timestamp) {
   return window.WorkerUI.formatDateTime(timestamp);
 }
@@ -131,6 +180,7 @@ function renderDashboard() {
   }
 
   if (paymentHistoryBody) renderPayments(window.BeediDemo.getMyPayments());
+  if (document.querySelector("#worker-approved-wages")) renderWages();
   if (messageList) {
     document.querySelector("#contact-manager-info").textContent = window.WorkerUI.translate(
       "contact.withManager",

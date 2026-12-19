@@ -273,6 +273,18 @@
 	display: none !important;
 }
 
+.inspection-form {
+	padding: 20px;
+	border: 1px solid var(--line);
+	background: #fffdf2;
+}
+
+.inspection-form h2 {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 19px;
+}
+
 @media (max-width: 900px) {
 	.manager-home-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -325,5 +337,79 @@
 @media (prefers-reduced-motion: reduce) {
 	.manager-card {
 		transition: none;
+	}
+}
+
+.manager-summary-grid {
+	width: 100%;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.manager-menu-panel .sidebar-navigation .worker-menu-item {
+	display: flex;
+	align-items: center;
+}
+
+.manager-menu-panel .sidebar-brand {
+	color: var(--paper);
+}
+
+.manager-menu-panel .sidebar-section-label {
+	color: #D7E2DF;
+}
+
+.manager-card-icon {
+	width: 48px;
+	height: 48px;
+	border-color: rgba(23, 59, 67, 0.15);
+	border-radius: 12px;
+	background: #EAF2F0;
+	color: var(--olive);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.manager-card {
+	border-radius: 16px;
+	box-shadow: 0 8px 24px rgba(23, 59, 67, 0.06);
+}
+
+.manager-card-title {
+	font-family: "Segoe UI", "Nirmala UI", "Tunga", sans-serif;
+	font-size: 18px;
+	font-weight: 650;
+}
+
+.manager-card-description {
+	font-size: 15px;
+}
+
+.inspection-form {
+	border-radius: 12px;
+	background: #F7F9F8;
+}
+
+.manager-status-badge {
+	border-radius: 999px;
+	background: #EAF2F0;
+	color: var(--navy);
+	font-size: 13px;
+}
+
+.manager-status-badge.is-inactive {
+	background: #FCEBE8;
+	color: var(--error);
+}
+
+@media (max-width: 760px) {
+	.manager-summary-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.manager-summary-grid {
+		grid-template-columns: 1fr;
 	}
 }

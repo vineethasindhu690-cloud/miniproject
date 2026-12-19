@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Wage &amp; Payments | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/manager.css">
@@ -20,7 +20,8 @@
 		<a class="button button-outline manager-back-link" href="manager-dashboard.html" data-i18n="backHome">Back to Manager Home</a>
 		<section class="content-card" aria-labelledby="wage-status-title">
 			<div class="section-heading"><div><p class="eyebrow" data-i18n="wageCalculation">WAGE CALCULATION</p><h1 id="wage-status-title" data-i18n="wagePayments">Wage &amp; Payments</h1></div></div>
-			<p class="empty-state" id="wage-not-configured" data-i18n="wageNotConfigured">Wage calculation is not configured yet.</p>
+			<p class="muted">Statements are calculated from each batch's production date and approved grade inspection. Pending statements remain editable until approval.</p>
+			<div class="table-wrap"><table><thead><tr><th>Worker</th><th>Week (Mon-Sun)</th><th>Batch</th><th>Grade quantities (A/B/C/Rejected)</th><th>Rates per 1,000 (A/B/C/Rejected)</th><th>Grade calculations (INR)</th><th>Batch wage</th><th>Statement total</th><th>Status</th><th>Action</th></tr></thead><tbody id="manager-wage-rows"></tbody></table><p class="empty-state" id="manager-wage-empty">No inspected batches with an effective wage rate are available.</p></div>
 		</section>
 		<section class="content-card" aria-labelledby="record-payment-title">
 			<div class="section-heading"><div><p class="eyebrow" data-i18n="actualPayments">ACTUAL PAYMENTS</p><h2 id="record-payment-title" data-i18n="recordPayment">Record a payment</h2></div></div>
@@ -29,8 +30,8 @@
 				<div class="form-field"><label for="payment-date" data-i18n="paymentDate">Payment date</label><input id="payment-date" name="paymentDate" type="date" required></div>
 				<div class="form-field"><label for="payment-amount" data-i18n="amount">Amount (INR)</label><input id="payment-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
 				<div class="form-field"><label for="payment-method" data-i18n="paymentMethod">Payment method</label><select id="payment-method" name="method" required><option value="Cash" data-i18n="cash">Cash</option><option value="UPI">UPI</option><option value="Bank transfer" data-i18n="bankTransfer">Bank Transfer</option></select></div>
-				<div class="form-field"><label for="payment-status" data-i18n="paymentStatus">Status</label><select id="payment-status" name="status" required><option value="Paid" data-i18n="paid">Paid</option><option value="Pending" data-i18n="pending">Pending</option></select></div>
-				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="savePayment">Save payment</button><p class="form-message" id="payment-feedback" role="status" aria-live="polite"></p></div>
+				<p class="muted" id="payment-outstanding">Select a worker to view approved outstanding wages.</p>
+				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="savePayment">Record partial or full payment</button><p class="form-message" id="payment-feedback" role="status" aria-live="polite"></p></div>
 			</form>
 		</section>
 		<section class="content-card" aria-labelledby="payment-history-title">

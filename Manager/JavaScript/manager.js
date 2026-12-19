@@ -28,6 +28,10 @@
       inactive: "Inactive",
       managedWorkers: "Managed workers",
       managerNavigation: "Manager dashboard features",
+      mainMenu: "MAIN MENU",
+      dashboard: "Dashboard",
+      pendingInspections: "Batches awaiting inspection",
+      pendingApprovals: "Wage statements awaiting approval",
       profileDescription: "View your manager details.",
       workersDescription: "Register, update, and support your workers.",
       productionDescription: "Review production from your workers.",
@@ -70,7 +74,6 @@
       time: "Time",
       noProduction: "No production records match these filters.",
       wageCalculation: "WAGE CALCULATION",
-      wageNotConfigured: "Wage calculation is not configured yet.",
       actualPayments: "ACTUAL PAYMENTS",
       recordPayment: "Record a payment",
       paymentDate: "Payment date",
@@ -132,6 +135,10 @@
       inactive: "ನಿಷ್ಕ್ರಿಯ",
       managedWorkers: "ನಿರ್ವಹಿಸುವ ಕಾರ್ಮಿಕರು",
       managerNavigation: "ವ್ಯವಸ್ಥಾಪಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ವೈಶಿಷ್ಟ್ಯಗಳು",
+      mainMenu: "ಮುಖ್ಯ ಮೆನು",
+      dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      pendingInspections: "ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ ಇರುವ ಬ್ಯಾಚ್‌ಗಳು",
+      pendingApprovals: "ಅನುಮೋದನೆಗೆ ಬಾಕಿ ಇರುವ ವೇತನ ಹೇಳಿಕೆಗಳು",
       profileDescription: "ನಿಮ್ಮ ವ್ಯವಸ್ಥಾಪಕರ ವಿವರಗಳನ್ನು ನೋಡಿ.",
       workersDescription: "ಕಾರ್ಮಿಕರನ್ನು ನೋಂದಾಯಿಸಿ, ವಿವರಗಳನ್ನು ನವೀಕರಿಸಿ ಮತ್ತು ಸಹಾಯ ಮಾಡಿ.",
       productionDescription: "ನಿಮ್ಮ ಕಾರ್ಮಿಕರ ಉತ್ಪಾದನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
@@ -174,7 +181,6 @@
       time: "ಸಮಯ",
       noProduction: "ಈ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಉತ್ಪಾದನಾ ದಾಖಲೆಗಳಿಲ್ಲ.",
       wageCalculation: "ವೇತನ ಲೆಕ್ಕಾಚಾರ",
-      wageNotConfigured: "Wage calculation is not configured yet.",
       actualPayments: "ನೈಜ ಪಾವತಿಗಳು",
       recordPayment: "ಪಾವತಿ ದಾಖಲಿಸಿ",
       paymentDate: "ಪಾವತಿ ದಿನಾಂಕ",
@@ -310,6 +316,20 @@
     if (name) name.textContent = currentManager.name;
     if (id) id.textContent = currentManager.id;
     if (count) count.textContent = formatNumber(currentManager.workerCount);
+    const inspectionCount = document.querySelector("#manager-inspection-count");
+    const approvalCount = document.querySelector("#manager-pending-approval-count");
+    if (inspectionCount || approvalCount) {
+      if (inspectionCount) {
+        const uninspected = window.BeediDemo.getManagedProduction()
+          .filter((record) => !record.inspection).length;
+        inspectionCount.textContent = formatNumber(uninspected);
+      }
+      if (approvalCount) {
+        const pending = window.BeediDemo.getManagedWageStatements()
+          .filter((statement) => statement.status !== "Approved").length;
+        approvalCount.textContent = formatNumber(pending);
+      }
+    }
 
     const profileName = document.querySelector("#manager-profile-name");
     const profileId = document.querySelector("#manager-profile-id");
@@ -473,6 +493,17 @@
             cell.textContent = value;
             row.append(cell);
           });
+        const inspectionCell = document.createElement("td");
+        inspectionCell.textContent = record.inspection ? "Approved" : "Not inspected";
+        row.append(inspectionCell);
+        const actionCell = document.createElement("td");
+        const inspectButton = document.createElement("button");
+        inspectButton.className = "button button-outline";
+        inspectButton.type = "button";
+        inspectButton.dataset.inspectProduction = record.id;
+        inspectButton.textContent = record.inspection ? "Correct inspection" : "Inspect batch";
+        actionCell.append(inspectButton);
+        row.append(actionCell);
         tbody.append(row);
       });
       setFeedback(feedback, "");
@@ -492,8 +523,95 @@
       form.reset();
       renderProduction();
     });
+    const inspectionForm = document.querySelector("#production-inspection-form");
+    const inspectionFeedback = document.querySelector("#inspection-feedback");
+    const rows = document.querySelector("#production-monitor-rows");
+    rows.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-inspect-production]");
+      if (!button) return;
+      try {
+        const record = window.BeediDemo.getManagedProduction().find(
+          (item) => item.id === button.dataset.inspectProduction
+        );
+        if (!record) throw new Error("The selected production batch is not available.");
+        inspectionForm.reset();
+        document.querySelector("#inspection-production-id").value = record.id;
+        document.querySelector("#inspection-heading").textContent =
+          `${record.inspection ? "Correct inspection" : "Inspect batch"} ${record.batchNumber} — ${record.quantity}`;
+        if (record.inspection) {
+          ["gradeA", "gradeB", "gradeC", "rejected"].forEach((grade) => {
+            inspectionForm.elements[grade].value = record.inspection[grade];
+          });
+        }
+        inspectionForm.hidden = false;
+        inspectionForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        setFeedback(document.querySelector("#production-filter-feedback"), error.message, true);
+      }
+    });
+    inspectionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(inspectionForm).entries());
+      try {
+        window.BeediDemo.inspectManagedProduction(
+          document.querySelector("#inspection-production-id").value,
+          values
+        );
+        inspectionForm.hidden = true;
+        renderProduction();
+        setFeedback(inspectionFeedback, "Inspection approved and recorded.");
+      } catch (error) {
+        setFeedback(inspectionFeedback, error.message, true);
+      }
+    });
+    document.querySelector("#cancel-inspection").addEventListener("click", () => {
+      inspectionForm.reset();
+      inspectionForm.hidden = true;
+      setFeedback(inspectionFeedback, "");
+    });
     refreshCurrentPage = renderProduction;
     renderProduction();
+  }
+
+  function renderManagerWages() {
+    const statements = window.BeediDemo.getManagedWageStatements();
+    const tbody = document.querySelector("#manager-wage-rows");
+    tbody.replaceChildren();
+    document.querySelector("#manager-wage-empty").hidden = statements.length > 0;
+    statements.forEach((statement) => {
+      statement.batches.forEach((batch, index) => {
+        const row = document.createElement("tr");
+        const values = [
+          `${workerName(statement.workerId)} (${statement.workerId})`,
+          `${formatDate(statement.weekStart)} - ${formatDate(statement.weekEnd)}`,
+          `${batch.batchNumber}${batch.isCorrection ? " (Correction adjustment)" : ""}`,
+          `${batch.grades.gradeA} / ${batch.grades.gradeB} / ${batch.grades.gradeC} / ${batch.grades.rejected}`,
+          `${batch.rates.gradeA} / ${batch.rates.gradeB} / ${batch.rates.gradeC} / ${batch.rates.rejected}`,
+          `${batch.gradeWages.gradeA.toFixed(2)} / ${batch.gradeWages.gradeB.toFixed(2)} / ${batch.gradeWages.gradeC.toFixed(2)} / ${batch.gradeWages.rejected.toFixed(2)}`,
+          batch.isCorrection
+            ? `${formatCurrency(batch.wage)} adjustment; revised from ${formatCurrency(batch.previousWage)} to ${formatCurrency(batch.calculatedWage)}`
+            : formatCurrency(batch.wage),
+          formatCurrency(statement.totalWages),
+          statement.status + (statement.supplementOf ? ` · Supplement of ${statement.supplementOf}` : "")
+        ];
+        values.forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        const actionCell = document.createElement("td");
+        if (index === 0 && statement.status !== "Approved") {
+          const approveButton = document.createElement("button");
+          approveButton.className = "button button-primary";
+          approveButton.type = "button";
+          approveButton.dataset.approveStatement = statement.id;
+          approveButton.textContent = "Approve statement";
+          actionCell.append(approveButton);
+        }
+        row.append(actionCell);
+        tbody.append(row);
+      });
+    });
   }
 
   function renderManagerPayments() {
@@ -530,6 +648,25 @@
       dateInput.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
     setPaymentDate();
+    function renderOutstanding() {
+      const workerId = document.querySelector("#payment-worker").value;
+      if (!workerId) {
+        document.querySelector("#payment-outstanding").textContent = "Select a worker to view approved outstanding wages.";
+        return;
+      }
+      const statements = window.BeediDemo.getManagedWageStatements()
+        .filter((statement) => statement.workerId === workerId && statement.status === "Approved");
+      const outstanding = statements.length
+        ? Math.max(0, statements.reduce((total, statement) => total + statement.totalWages, 0) -
+          window.BeediDemo.getManagedPayments().filter((payment) =>
+            payment.workerId === workerId && payment.status === "Paid" && !payment.isSample
+          ).reduce((total, payment) => total + Number(payment.amount), 0))
+        : 0;
+      document.querySelector("#payment-outstanding").textContent =
+        `Approved outstanding wages: ${formatCurrency(outstanding)}. Advances are not allowed.`;
+      document.querySelector("#payment-amount").max = String(outstanding);
+    }
+    document.querySelector("#payment-worker").addEventListener("change", renderOutstanding);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const formData = new FormData(form);
@@ -538,12 +675,12 @@
           workerId: formData.get("workerId"),
           paymentDate: formData.get("paymentDate"),
           amount: formData.get("amount"),
-          method: formData.get("method"),
-          status: formData.get("status")
+          method: formData.get("method")
         });
         form.reset();
         setPaymentDate();
         renderManagerPayments();
+        renderOutstanding();
         setFeedback(document.querySelector("#payment-feedback"), translate("paymentSaved"));
       } catch (error) {
         setFeedback(document.querySelector("#payment-feedback"), error.message, true);
@@ -551,6 +688,24 @@
     });
     refreshCurrentPage = renderManagerPayments;
     renderManagerPayments();
+    renderOutstanding();
+    document.querySelector("#manager-wage-rows").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-approve-statement]");
+      if (!button) return;
+      try {
+        window.BeediDemo.approveManagedWageStatement(button.dataset.approveStatement);
+        renderManagerWages();
+        renderOutstanding();
+      } catch (error) {
+        setFeedback(document.querySelector("#payment-feedback"), error.message, true);
+      }
+    });
+    renderManagerWages();
+    refreshCurrentPage = () => {
+      renderManagerPayments();
+      renderManagerWages();
+      renderOutstanding();
+    };
   }
 
   function renderManagerNotifications() {
@@ -676,6 +831,58 @@
     const languageOptions = document.querySelector("#manager-language-options");
     if (!toggle || !panel || !languageToggle || !languageOptions) {
       throw new Error("The manager menu could not be initialized.");
+    }
+    if (!panel.querySelector(".sidebar-navigation")) {
+      const links = Array.from(panel.querySelectorAll("a.worker-menu-item[href]"));
+      const brand = document.createElement("div");
+      brand.className = "sidebar-brand";
+      const mark = document.createElement("span");
+      mark.className = "sidebar-brand-mark";
+      mark.textContent = "BW";
+      const title = document.createElement("span");
+      title.textContent = "BEEDI WORKS";
+      brand.append(mark, title);
+
+      const sectionLabel = document.createElement("p");
+      sectionLabel.className = "sidebar-section-label";
+      sectionLabel.dataset.i18n = "mainMenu";
+      sectionLabel.textContent = translate("mainMenu");
+
+      const nav = document.createElement("nav");
+      nav.className = "sidebar-navigation";
+      nav.dataset.i18nAriaLabel = "managerNavigation";
+      nav.setAttribute("aria-label", translate("managerNavigation"));
+      const dashboardLink = document.createElement("a");
+      dashboardLink.className = "worker-menu-item";
+      dashboardLink.href = "manager-dashboard.html";
+      dashboardLink.setAttribute("role", "menuitem");
+      const dashboardLabel = document.createElement("span");
+      dashboardLabel.dataset.i18n = "dashboard";
+      dashboardLabel.textContent = translate("dashboard");
+      dashboardLink.append(dashboardLabel);
+      nav.append(dashboardLink);
+
+      links.forEach((link) => {
+        const translationKey = link.dataset.i18n;
+        if (translationKey) {
+          const label = document.createElement("span");
+          label.dataset.i18n = translationKey;
+          label.textContent = translate(translationKey);
+          link.replaceChildren(label);
+          delete link.dataset.i18n;
+        }
+        nav.append(link);
+      });
+      const currentPage = window.location.pathname.split("/").pop();
+      nav.querySelectorAll("a").forEach((link) => {
+        if (link.getAttribute("href") === currentPage) {
+          link.classList.add("is-active");
+          link.setAttribute("aria-current", "page");
+        }
+      });
+      panel.prepend(nav);
+      panel.prepend(sectionLabel);
+      panel.prepend(brand);
     }
     function closeMenu() {
       panel.hidden = true;

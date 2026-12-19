@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#584D3D">
+	<meta name="theme-color" content="#173B43">
 	<title>Production Monitoring | Beedi Works</title>
 	<link rel="stylesheet" href="../../Shared/CSS/worker.css">
 	<link rel="stylesheet" href="../CSS/manager.css">
@@ -27,7 +27,17 @@
 				<div class="form-actions"><button class="button button-primary" type="submit" data-i18n="applyFilters">Apply filters</button><button class="button button-outline" id="clear-production-filters" type="button" data-i18n="clearFilters">Clear</button></div>
 			</form>
 			<p class="form-message" id="production-filter-feedback" role="status" aria-live="polite"></p>
-			<div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="workerId">Worker ID</th><th scope="col" data-i18n="workerName">Worker</th><th scope="col" data-i18n="batchNumber">Batch number</th><th scope="col" data-i18n="quantity">Quantity</th><th scope="col" data-i18n="productionDate">Production date</th><th scope="col" data-i18n="time">Time</th></tr></thead><tbody id="production-monitor-rows"></tbody></table><p class="empty-state" id="production-monitor-empty" data-i18n="noProduction" hidden>No production records match these filters.</p></div>
+			<div class="table-wrap"><table><thead><tr><th scope="col" data-i18n="workerId">Worker ID</th><th scope="col" data-i18n="workerName">Worker</th><th scope="col" data-i18n="batchNumber">Batch number</th><th scope="col" data-i18n="quantity">Quantity</th><th scope="col" data-i18n="productionDate">Production date</th><th scope="col" data-i18n="time">Time</th><th scope="col">Inspection</th><th scope="col">Action</th></tr></thead><tbody id="production-monitor-rows"></tbody></table><p class="empty-state" id="production-monitor-empty" data-i18n="noProduction" hidden>No production records match these filters.</p></div>
+			<form id="production-inspection-form" class="manager-form-grid inspection-form" hidden>
+				<h2 id="inspection-heading">Inspect production batch</h2>
+				<input id="inspection-production-id" type="hidden">
+				<div class="form-field"><label for="inspection-grade-a">Grade A quantity</label><input id="inspection-grade-a" name="gradeA" type="number" min="0" step="1" required></div>
+				<div class="form-field"><label for="inspection-grade-b">Grade B quantity</label><input id="inspection-grade-b" name="gradeB" type="number" min="0" step="1" required></div>
+				<div class="form-field"><label for="inspection-grade-c">Grade C quantity</label><input id="inspection-grade-c" name="gradeC" type="number" min="0" step="1" required></div>
+				<div class="form-field"><label for="inspection-rejected">Rejected quantity</label><input id="inspection-rejected" name="rejected" type="number" min="0" step="1" required></div>
+				<div class="form-field"><label for="inspection-correction-reason">Correction reason (required for changes)</label><input id="inspection-correction-reason" name="correctionReason" maxlength="500"></div>
+				<div class="form-actions"><button class="button button-primary" type="submit">Approve inspection</button><button class="button button-outline" id="cancel-inspection" type="button">Cancel</button><p class="form-message" id="inspection-feedback" role="status" aria-live="polite"></p></div>
+			</form>
 		</section>
 	</main>
 	<script src="../../Shared/JavaScript/database.js" defer></script>

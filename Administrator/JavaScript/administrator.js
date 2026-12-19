@@ -5,6 +5,44 @@
       dashboardPageTitle: "Administrator Dashboard | Beedi Works",
       profilePageTitle: "Administrator Profile | Beedi Works",
       administratorWorkspace: "ADMINISTRATOR WORKSPACE",
+      mainMenu: "MAIN MENU",
+      dashboard: "Dashboard",
+      managerAccounts: "Manager Accounts",
+      wageRates: "Wage Rates",
+      managerShortcutDescription: "Create and manage manager access.",
+      wageRatesShortcutDescription: "Review and update effective rates.",
+      profileShortcutDescription: "Update your details and preferences.",
+      managerIntro: "Create manager accounts and authorize access. New accounts remain pending until authorized.",
+      managerName: "Manager name",
+      address: "Address",
+      createManager: "Create Manager",
+      oneTimeCredentials: "ONE-TIME CREDENTIALS",
+      managerCredentials: "Manager account credentials",
+      managerId: "Manager ID",
+      temporaryPassword: "Temporary password",
+      credentialNote: "Keep this password private. The Manager must change it at first login.",
+      dismissCredentials: "Dismiss credentials",
+      editManager: "Edit Manager details",
+      cancel: "Cancel",
+      saveChanges: "Save changes",
+      allManagers: "All Managers",
+      noManagerAccounts: "No Manager accounts are available.",
+      status: "Status",
+      actions: "Actions",
+      wageAdministration: "WAGE ADMINISTRATION",
+      wageRateHeading: "Wage rates per 1,000 beedis",
+      effectiveFrom: "Effective from",
+      gradeA: "Grade A (INR)",
+      gradeB: "Grade B (INR)",
+      gradeC: "Grade C (INR)",
+      rejectedRate: "Rejected (INR)",
+      changeReason: "Reason for change",
+      saveRates: "Save new rates",
+      effectiveDate: "Effective date",
+      administrator: "Administrator",
+      changedAt: "Changed at",
+      reason: "Reason",
+      noRates: "No wage rates configured. Historical rates will not be inferred.",
       menuOpen: "Open Administrator menu",
       profile: "Administrator Profile",
       logout: "Log out",
@@ -40,6 +78,44 @@
       dashboardPageTitle: "ನಿರ್ವಾಹಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ | ಬೀಡಿ ವರ್ಕ್ಸ್",
       profilePageTitle: "ನಿರ್ವಾಹಕರ ವಿವರ | ಬೀಡಿ ವರ್ಕ್ಸ್",
       administratorWorkspace: "ನಿರ್ವಾಹಕರ ಕಾರ್ಯಸ್ಥಳ",
+      mainMenu: "ಮುಖ್ಯ ಮೆನು",
+      dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+      managerAccounts: "ವ್ಯವಸ್ಥಾಪಕರ ಖಾತೆಗಳು",
+      wageRates: "ವೇತನ ದರಗಳು",
+      managerShortcutDescription: "ವ್ಯವಸ್ಥಾಪಕರ ಪ್ರವೇಶವನ್ನು ರಚಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ.",
+      wageRatesShortcutDescription: "ಜಾರಿಯಲ್ಲಿರುವ ದರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನವೀಕರಿಸಿ.",
+      profileShortcutDescription: "ನಿಮ್ಮ ವಿವರಗಳು ಮತ್ತು ಆದ್ಯತೆಗಳನ್ನು ನವೀಕರಿಸಿ.",
+      managerIntro: "ವ್ಯವಸ್ಥಾಪಕರ ಖಾತೆಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಪ್ರವೇಶವನ್ನು ಅನುಮೋದಿಸಿ. ಅನುಮೋದಿಸುವವರೆಗೆ ಹೊಸ ಖಾತೆಗಳು ಬಾಕಿಯಲ್ಲಿರುತ್ತವೆ.",
+      managerName: "ವ್ಯವಸ್ಥಾಪಕರ ಹೆಸರು",
+      address: "ವಿಳಾಸ",
+      createManager: "ವ್ಯವಸ್ಥಾಪಕರನ್ನು ರಚಿಸಿ",
+      oneTimeCredentials: "ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುವ ಪ್ರವೇಶ ವಿವರಗಳು",
+      managerCredentials: "ವ್ಯವಸ್ಥಾಪಕರ ಖಾತೆ ಪ್ರವೇಶ ವಿವರಗಳು",
+      managerId: "ವ್ಯವಸ್ಥಾಪಕರ ಐಡಿ",
+      temporaryPassword: "ತಾತ್ಕಾಲಿಕ ಪಾಸ್‌ವರ್ಡ್",
+      credentialNote: "ಈ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಖಾಸಗಿಯಾಗಿ ಇರಿಸಿ. ಮೊದಲ ಲಾಗಿನ್‌ನಲ್ಲಿ ವ್ಯವಸ್ಥಾಪಕರು ಅದನ್ನು ಬದಲಾಯಿಸಬೇಕು.",
+      dismissCredentials: "ಪ್ರವೇಶ ವಿವರಗಳನ್ನು ಮುಚ್ಚಿ",
+      editManager: "ವ್ಯವಸ್ಥಾಪಕರ ವಿವರಗಳನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿ",
+      cancel: "ರದ್ದುಮಾಡಿ",
+      saveChanges: "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+      allManagers: "ಎಲ್ಲಾ ವ್ಯವಸ್ಥಾಪಕರು",
+      noManagerAccounts: "ವ್ಯವಸ್ಥಾಪಕರ ಖಾತೆಗಳಿಲ್ಲ.",
+      status: "ಸ್ಥಿತಿ",
+      actions: "ಕ್ರಿಯೆಗಳು",
+      wageAdministration: "ವೇತನ ನಿರ್ವಹಣೆ",
+      wageRateHeading: "1,000 ಬೀಡಿಗಳಿಗೆ ವೇತನ ದರಗಳು",
+      effectiveFrom: "ಜಾರಿಗೆ ಬರುವ ದಿನಾಂಕ",
+      gradeA: "A ಶ್ರೇಣಿ (INR)",
+      gradeB: "B ಶ್ರೇಣಿ (INR)",
+      gradeC: "C ಶ್ರೇಣಿ (INR)",
+      rejectedRate: "ತಿರಸ್ಕೃತ (INR)",
+      changeReason: "ಬದಲಾವಣೆಯ ಕಾರಣ",
+      saveRates: "ಹೊಸ ದರಗಳನ್ನು ಉಳಿಸಿ",
+      effectiveDate: "ಜಾರಿಗೆ ಬರುವ ದಿನಾಂಕ",
+      administrator: "ನಿರ್ವಾಹಕರು",
+      changedAt: "ಬದಲಾಯಿಸಿದ ಸಮಯ",
+      reason: "ಕಾರಣ",
+      noRates: "ವೇತನ ದರಗಳನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ. ಹಿಂದಿನ ದರಗಳನ್ನು ಊಹಿಸಲಾಗುವುದಿಲ್ಲ.",
       menuOpen: "ನಿರ್ವಾಹಕರ ಮೆನು ತೆರೆಯಿರಿ",
       profile: "ನಿರ್ವಾಹಕರ ವಿವರ",
       logout: "ಲಾಗ್‌ಔಟ್",
@@ -154,6 +230,57 @@
     const panel = document.querySelector("#administrator-menu-panel");
     if (!toggle && !panel) return;
     if (!toggle || !panel) throw new Error("The Administrator menu could not be initialized.");
+    if (!panel.querySelector(".sidebar-navigation")) {
+      const oldProfileLink = panel.querySelector('a[href="administrator-profile.html"]');
+      if (oldProfileLink) oldProfileLink.remove();
+      const brand = document.createElement("div");
+      brand.className = "sidebar-brand";
+      const mark = document.createElement("span");
+      mark.className = "sidebar-brand-mark";
+      mark.textContent = "BW";
+      const title = document.createElement("span");
+      title.textContent = translations[currentLanguage].brand;
+      title.dataset.i18n = "brand";
+      brand.append(mark, title);
+
+      const sectionLabel = document.createElement("p");
+      sectionLabel.className = "sidebar-section-label";
+      sectionLabel.dataset.i18n = "mainMenu";
+      sectionLabel.textContent = translations[currentLanguage].mainMenu;
+
+      const nav = document.createElement("nav");
+      nav.className = "sidebar-navigation";
+      nav.dataset.i18nAriaLabel = "dashboardTitle";
+      nav.setAttribute("aria-label", translations[currentLanguage].dashboardTitle);
+      const links = [
+        ["administrator-dashboard.html", "dashboard"],
+        ["manager-management.html", "managerAccounts"],
+        ["administrator-dashboard.html#wage-rate-title", "wageRates"],
+        ["administrator-profile.html", "profileTitle"]
+      ];
+      const currentPath = window.location.pathname.split("/").pop();
+      links.forEach(([href, key]) => {
+        const link = document.createElement("a");
+        link.className = "worker-menu-item";
+        link.href = href;
+        link.setAttribute("role", "menuitem");
+        const label = document.createElement("span");
+        label.dataset.i18n = key;
+        label.textContent = translations[currentLanguage][key];
+        link.append(label);
+        const isCurrentPage = href.includes("#")
+          ? currentPath === href.split("#")[0] && window.location.hash === "#wage-rate-title"
+          : currentPath === href && window.location.hash !== "#wage-rate-title";
+        if (isCurrentPage) {
+          link.classList.add("is-active");
+          link.setAttribute("aria-current", "page");
+        }
+        nav.append(link);
+      });
+      panel.prepend(nav);
+      panel.prepend(sectionLabel);
+      panel.prepend(brand);
+    }
 
     function closeMenu() {
       panel.hidden = true;
@@ -421,8 +548,55 @@
     }
   }
 
+  function initializeWageRates() {
+    const form = document.querySelector("#wage-rate-form");
+    const feedback = document.querySelector("#wage-rate-feedback");
+    const rows = document.querySelector("#wage-rate-history");
+    const empty = document.querySelector("#wage-rate-empty");
+
+    function renderRates() {
+      const rates = window.BeediDemo.getAdministratorWageRates();
+      rows.replaceChildren();
+      empty.hidden = rates.length > 0;
+      rates.forEach((rate) => {
+        const row = document.createElement("tr");
+        [
+          rate.effectiveDate,
+          rate.gradeA,
+          rate.gradeB,
+          rate.gradeC,
+          rate.rejected,
+          rate.administratorId,
+          new Date(rate.createdAt).toLocaleString(),
+          rate.reason
+        ].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        rows.append(row);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        window.BeediDemo.setAdministratorWageRate(Object.fromEntries(new FormData(form).entries()));
+        form.reset();
+        renderRates();
+        setFeedback(feedback, "New rates saved. Previous rates remain in the history.");
+      } catch (error) {
+        setFeedback(feedback, error.message, true);
+      }
+    });
+    renderRates();
+  }
+
   if (document.body.dataset.administratorPage === "manager-management") {
     initializeManagerManagement();
+  }
+  if (document.body.dataset.administratorPage === "dashboard") {
+    initializeWageRates();
   }
   if (document.body.dataset.administratorPage === "profile") {
     initializeAdministratorProfile();
